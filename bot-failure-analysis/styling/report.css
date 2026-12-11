@@ -1,0 +1,61 @@
+/* Customer Health Dashboard weekly success plan */
+.bot-report {
+  --navy: #1b2a4e;
+  --stripe: #f2f4f8;
+  --up: #1e7b34;
+  --down: #b42318;
+  --mixed: #8a6d00;
+  box-sizing: border-box;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  background: #fff;
+  color: #171717;
+  font: 1rem/1.45 Helvetica, Arial, sans-serif;
+}
+
+.bot-report h1,
+.bot-report h2 {
+  margin: 0 0 .45rem;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.bot-report h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+.bot-report h2 { margin-top: 1.8rem; font-size: 1.35rem; }
+.bot-report p { margin: 0 0 .8rem; }
+.bot-report .scope, .bot-report .legend { color: #555; }
+.bot-report .table-wrap { overflow-x: auto; }
+
+.bot-report table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.bot-report th, .bot-report td {
+  padding: .46rem .65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bot-report thead { background: var(--navy); color: #fff; }
+.bot-report tbody th { font-weight: 400; }
+.bot-report tbody tr:nth-child(even) { background: var(--stripe); }
+
+.bot-report td.trend-up, .bot-report td.trend-down, .bot-report td.trend-mixed {
+  color: #fff;
+  font-weight: 700;
+}
+.bot-report td.trend-up { background: var(--up); }
+.bot-report td.trend-down { background: var(--down); }
+.bot-report td.trend-mixed { background: var(--mixed); }
+.bot-report .legend { margin-top: .4rem; font-size: .9rem; }
+
+@media print {
+  .bot-report { max-width: none; padding: 0; print-color-adjust: exact; }
+  .bot-report .table-wrap { overflow: visible; }
+  .bot-report thead { display: table-header-group; }
+  .bot-report tr { break-inside: avoid; }
+  .bot-report h2 { break-after: avoid; }
+}

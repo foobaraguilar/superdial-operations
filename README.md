@@ -1,4 +1,6 @@
-# SuperDial operations
+# SuperDial Playbook Operations
+
+A library of Codex skills for turning SuperDial’s standard operating procedures into repeatable, automated workflows.
 
 - [bot-failure-analysis/](bot-failure-analysis/) — Pull the request inputs, script, and call transcript to trace a bot failure to its root cause.
   - [superbill-navigation/](bot-failure-analysis/superbill-navigation/) — Find the relevant batch, request, and call attempts in the Superbill QM Portal.

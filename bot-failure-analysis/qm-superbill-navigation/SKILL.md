@@ -1,42 +1,19 @@
 ---
 name: qm-superbill-navigation
-description: Retrieve a customer's call inputs and versioned question schema from the Superbill QM Portal. Compare them with evidence from the same bot attempt and rank the supported failure causes.
+description: Investigate why a SuperDial bot attempt failed using QM, Hex, or supplied evidence. Use for a call or request ID, a batch, or a weekly bot-failure review. Verify which inputs and script reached the bot, identify the first blocker, and rank causes across attempts.
 ---
 
-# Review a failed bot attempt in QM
+# Investigate bot failures
 
-Collect the inputs first and the question schema second. Read the conversation for the **same attempt**. One call can have several attempts, including a successful retry after a bot failure.
+1. **Set the scope.** Start with a call or request ID, a batch ID, or an account and week. Record the account or robodialer, requested population, and the time window for a cohort. Resolve the call and attempt before joining evidence. If the task is about a single failed attempt and more than one fits, ask which one or report each separately. Keep a successful retry separate.
+2. **Gather the evidence.** For live retrieval, follow [QM and Hex lookup steps](references/qm-and-hex.md) using authorized read-only access. With supplied evidence, use the same identity and version checks. Compare source upload, QM audit inputs, declared script inputs, and delivered inputs where available. Match the applied script revision or retained runtime schema, transcript, and saved result to the same attempt. Keep identifiers and string values exact during the comparison, including leading zeroes and blanks.
+3. **Locate the first blocker.** Follow the conversation in order. Record the action attempted, question alias if reached, and turn or timestamp. Assign one primary cause per failed attempt and keep contributing factors separate. An input diagnosis needs evidence of the field and where it blocked progress. A wrong-branch diagnosis needs the applied condition, answer and next question. An answer-loss diagnosis needs the answer and the saved result. A refusal can block the attempt before any question. Use **unresolved** when evidence cannot distinguish the causes.
+4. **Handle access and gaps.** Use what is available and name the exact missing item, source and next check. A current script export establishes the current definition only. Mark a historical branch claim unresolved if the applied definition cannot be verified. If there is no verified attempt evidence, return a blocked result with the smallest evidence request needed to proceed.
 
-## Open the right record
+## Deliver
 
-| Starting point | Where to go |
-| --- | --- |
-| Call or request ID | Open **QM Portal → Outbound → Audit → Load specific call**. Select the robodialer, enter **Call ID** or **Request ID**, then the number in **Attempt (optional)** if known. Click **Get Call (Read-Only)** and confirm **Read-Only Mode**. |
-| Batch ID | Open **Outbound → Batches**, select the robodialer, paste the ID into **Search batches**, and click **Search**. Match the whole batch ID. Start with the batch export in step 1. |
-| Customer and week | Open **Customer Health Dashboard** in Hex. Set **Account**, **Robodialers**, **Week**, and **Batch (optional)**. Use **All batches** for an account-wide review. Wait for the customer name on the rows to match. The displayed week runs Monday to Monday, 00:00 UTC, end exclusive. Open **Scripts** and record the relevant script IDs. |
+- **Single attempt:** Give the scope, primary cause or unresolved finding, first blocked action, evidence pointer, and next check. Include any evidence gap that could change the conclusion.
+- **Cohort:** Give the eligibility rule, selection method, failed attempts and distinct calls. Rank the primary causes by failed attempts and show count / denominator, distinct affected calls per cause, and a de-identified evidence pointer for each leading cause. Include unresolved attempts in the totals. Show coverage for delivered inputs, applied schema and transcript as verified attempts / reviewed attempts. If sampled, report the sample denominator and selection method. A call can appear in multiple cause rows when different attempts failed for different reasons.
+- Keep raw customer values, exports and transcripts in the authorized investigation. Use de-identified evidence pointers in shareable summaries.
 
-For weekly bot failures, use the filters and feedback window in Hex’s **Scripts: AI clean completion + FBS (CH)** cell. Join episodes to feedback on `episode_id = target_id`. A **graded incomplete** attempt has at least one explicit `llm_evaluated_call_completed` grade and no true grade. Missing grades stay unknown. **Weekly Success Plan → Failures by script** includes human-handled calls.
-
-To recover the batch ID, open **Outbound → Calls**, select the robodialer and call creation dates, click **Search**, then search the results by call ID. Narrow the dates if QM reports a result cap. Copy the **Batch** ID beside the matching **Call**. Its **Audit call** link opens the lookup form.
-
-## 1. Pull the exact inputs
-
-1. **Read the call record.** In the read-only audit view, find **Inputs Information**. Capture every field name and its **Value** as displayed, including blanks, zeroes and leading zeroes.
-2. **Trace it to the batch.** On the matched **Outbound → Batches** row, choose **⋮ → Download Inputs**. Locate the request using a shared stable ID or verified row mapping. Record the batch, row, exact column header and value. Use the original upload to verify any transformed values. Mark an unmatched source row unverified.
-3. **Check what the script accepts.** In **Outbound → Scripts**, select the robodialer, enter the script ID in **Search by name or script ID**, and click **Search**. Match the entire **Script ID**. Copies can have the same name and a longer ID containing the original. Open **⋮ → View Inputs**. Use **All Inputs**, **Required** and **Optional** for declared names, flags and descriptions. **Download Inputs Template** gives the expected upload headers.
-4. **Check what reached the bot.** In Hex's ClickHouse connection, match the customer's `single-user-message` rows in `tensorzero_unredacted.ChatInference` by `tags['robodialerId']`, `tags['callId']`, `tags['attemptId']` and `episode_id`. Inspect `input.system.call_inputs` in timestamp and inference-ID order. Keep each entry's `name`, `value` and `alternate_names`. Record the inference ID for the schema lookup. If the turn payload is unavailable, record delivery as unknown.
-
-## 2. Pull the question schema that applied
-
-1. On the matched **Scripts** row, record **Script**, **Script ID** and **Version**. Choose **⋮ → Download Script Definition → Download JSON**. **Download CSV** provides a flat review table.
-2. Verify `scriptId` and `scriptVersion` in the JSON. Read `rows[]` for each question's numbered path, `questionIdAlias`, `questionText`, `answerType`, `answerOptions` when present, `logicalOrganization` and `conditions`. Use the numbered path to locate a follow-up and the condition and payer answer to establish whether it applied. Check `depthTruncated` before claiming the export covers every branch.
-3. For a past attempt, open **Outbound → Script Versions → Select robodialer → Select script**. Use **Left** and **Right** to compare candidate revisions. Duplicate names can open different histories. Use the recorded version or retained turn to establish which revision actually ran.
-4. On the **same Hex inference ID** as the inputs, read `input.system.script.questions` and `input.system.custom_call_instructions`. Inspect `modified_script` and `questions_to_ask` in the message arguments when present. If you only have today's QM export, label it **current definition only** and leave historical branch attribution unresolved.
-
-## 3. Explain the first blocker and rank the causes
-
-1. Read the attempt in order. Record the first blocked action, the question alias if reached, and the speaker turn or timestamp. A payer refusal can end the attempt before the first question.
-2. Assign one primary cause. For an input issue, cite the field and the turn where it blocked progress. For a wrong branch, cite the condition, payer answer and next question. For an answer heard but lost, check the saved result for that attempt. Keep contributing factors separate. Use **unresolved** when the evidence cannot distinguish causes.
-3. Rank causes by distinct failed attempts. Show **affected attempts / all in-scope failed attempts**, distinct affected calls and one de-identified evidence pointer per leading cause. Include unresolved attempts so the counts sum to the total. Report coverage for inputs, schemas and transcripts. For a sample, state the selection method and use reviewed attempts as the denominator.
-
-Keep customer values, exports and transcripts in the access-controlled investigation.
+See [synthetic investigation](references/example.md) for a complete result using supplied evidence.

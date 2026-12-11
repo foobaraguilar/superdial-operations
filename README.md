@@ -1,8 +1,16 @@
-# SuperDial operations
+# SuperDial Operations Playbook
 
-This repo is a playbook for debugging customer issues with the SuperDial calling agent. Start with the outcome the customer expected. Trace one request from the inputs they submitted, through what the agent heard and did on each call, to the result the customer received.
+This is the operational playbook for SuperDial. It brings together a suite of reusable Codex skills, runbooks, and reporting guidance for day-to-day operations requests: investigating failed calls, pulling batch records, answering customer questions, and reporting recurring issues.
+
+## Start here
+
+- **Run a request in Codex.** Open this repo and describe the outcome you need, the relevant customer or batch, and the date range. Use the matching skill when one exists; otherwise start with the relevant runbook.
+- **Pull failed call records.** Follow the [Superbill QM Portal runbook](superbill/README.md).
+- **Summarize impact.** Use the [reporting guide](reporting/README.md) to document what happened, who was affected, and what the evidence supports.
 
 ## Trace one request end to end
+
+For a calling issue, start with the outcome the customer expected. Trace the submitted inputs, what the agent heard and did on each attempt, and the result the customer received.
 
 | Stage | Question to answer | Evidence to look for |
 | --- | --- | --- |

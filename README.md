@@ -1,29 +1,22 @@
-# SuperDial Operations Playbook
+# SuperDial operations
 
-This is the operational playbook for SuperDial. It brings together a suite of reusable Codex skills, runbooks, and reporting guidance for day-to-day operations requests: investigating failed calls, pulling batch records, answering customer questions, and reporting recurring issues.
+Use this repo to debug customer requests and report what the customer received. When asking Codex to investigate, give it the customer or batch, date range, and expected result.
 
-## Start here
+## Debug a request
 
-- **Run a request in Codex.** Open this repo and describe the outcome you need, the relevant customer or batch, and the date range. Use the matching skill when one exists; otherwise start with the relevant runbook.
-- **Pull failed call records.** Follow the [Superbill QM Portal runbook](superbill/README.md).
-- **Summarize impact.** Use the [reporting guide](reporting/README.md) to document what happened, who was affected, and what the evidence supports.
+Follow one request through delivery. Find the first step where the evidence differs from what should have happened.
 
-## Trace one request end to end
+1. **Request.** What did the customer need? Check the fields they submitted.
+2. **Call setup.** Find each attempt and the script version and inputs it used.
+3. **Conversation.** Read the relevant exchange. What answer did the other party give? Which branch did the agent take?
+4. **Saved result.** Compare the answer and final status with the conversation.
+5. **Delivery.** Check what reached the customer and when. Verify a fix at this step.
 
-For a calling issue, start with the outcome the customer expected. Trace the submitted inputs, what the agent heard and did on each attempt, and the result the customer received.
+For a missing answer, start with the call. If the agent skipped the question, inspect the preceding turn and script branch. If the answer was spoken, follow it into the saved field and then the customer’s export. If a record is missing, say which check would resolve the gap.
 
-| Stage | Question to answer | Evidence to look for |
-| --- | --- | --- |
-| Customer request | What would a correct result look like for this customer? Did the request include the information needed to obtain it? | The reported symptom, submitted fields, and expected output |
-| Call setup | Which script and inputs did each attempt actually use? | The request’s linked attempts, script version, and values available at call time |
-| Conversation | What did the other party say, what did the agent do next, and what should it have done given what it knew then? | The relevant speaker turns and the script branch for that exchange |
-| Recorded result | Which answers and final status did the workflow save? Do they agree with the conversation? | The saved answers and disposition for the same attempt |
-| Customer delivery | What result reached the customer, and when? | The customer-facing record or delivery event for the original request |
+## Runbooks
 
-For example, if a customer reports a missing answer, check whether the other party ever gave it. If the answer is audible, compare it with the saved field, then compare that field with what reached the customer. If the agent never asked the question, inspect the earlier turn and the branch that led it to move on.
+- [Export failed requests and bot attempts from QM Portal](superbill/README.md)
+- [Report customer impact and weekly changes](reporting/README.md)
 
-Identify the earliest point where the evidence shows behavior diverging from what the customer needed. If a handoff is unobserved, name the missing evidence and the check that would distinguish the remaining explanations. Verify a fix against the same customer-visible outcome.
-
-## What we keep here
-
-Capture repeatable investigations as skills and the observations that change a debugging decision as heuristics. Use the [reporting folder](reporting/README.md) for guidance on summarizing customer impact and recurring findings. Keep raw call records and customer identifiers in their authorized source systems.
+Keep raw customer records in approved systems. Use synthetic examples in this public repo.

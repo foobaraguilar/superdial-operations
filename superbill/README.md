@@ -1,23 +1,23 @@
-# Superbill: pull failed records from QM Portal
+# Export failed records from QM Portal
 
-Use this read-only workflow to get the actual failed records behind a report. Batch totals are useful for checking coverage, but they are not a substitute for the records.
+## Select batches
 
-## Find the right batches
+1. Using an authorized work account, open **QM Portal → Agents → Batches** from the team bookmark.
+2. Match the report’s client, date range, date field (such as due date or upload date), and timezone.
+3. Include completed batches. If a batch is missing, check status, paused, hidden, and canceled filters. Track canceled or excluded work separately unless the report includes it.
+4. Confirm the client and dates for each matching batch, then review the individual records on every page.
 
-1. Sign in with an authorized work account. Open **QM Portal → Agents → Batches** from the team's approved bookmark.
-2. Select the client and the reporting date range. Record the date basis (for example, due date versus upload date) and timezone. Match the report you are investigating; do not silently swap date bases.
-3. Include completed batches. An outstanding-only view can exclude completed batches that contain failures. If a batch looks missing, check the status, paused, hidden, and canceled filters. Keep canceled or excluded work separate unless the scope explicitly includes it.
-4. Open each matching batch and review its individual records. Check every page, not just the first. Confirm the client and date scope before collecting any records.
+## Export and reconcile
 
-## Pull the failures
+Use the batch export if your role provides it. Otherwise, use an authorized case-level export. This is a read-only task. If access fails or the portal returns **403**, use an authorized session or request access from the portal owner. Exact filter labels and export or recording controls still need verification in a signed-in session and may vary by role.
 
-1. Collect **terminally failed requests** separately from **failed bot attempts**. A request can fail on the bot, then succeed on retry or with human help. Keep these for bot analysis, but do not count them as terminal failures. Keep pending and unclassified records separate.
-2. Use the approved export or download option if it is available to your role. If the batch view has no export, use the authorized case-level export rather than changing statuses or rerunning calls. Record any batches you could not open or export.
-3. Keep the batch ID, request ID, attempt identifier, outcome and raw reason, handler, and timestamp where available. For investigations that need them, keep access-controlled links to the exact attempt and any recording or transcript. Do not assume a reason label identifies where the call first broke.
-4. Reconcile the extract against the portal totals at the same grain: one row per request for terminal failures, one row per attempt for bot failures. Record the export timestamp, batches covered, and gaps. Never report the extract as complete if a batch or page is missing.
+| Extract | One row per | What to include |
+| --- | --- | --- |
+| Terminal failures | Request | Requests that closed unsuccessfully. Track pending and unclassified requests separately. |
+| Failed bot attempts | Attempt | Each failed bot call, including attempts on requests that later succeeded on retry or with human help. |
 
-## Access and data handling
+Keep the batch ID, request ID, attempt ID, outcome, original reason, handler, and timestamp where available. To locate a failure within a call, check the attempt recording or transcript.
 
-- If sign-in or permissions block the view, or an export returns **403**, stop and use an authorized session or ask the portal owner for the appropriate access. Do not work around access controls.
-- This repository is public. Keep all exports, case or client identifiers, signed URLs, recordings, transcripts, and patient details in approved access-controlled systems. Commit only reusable instructions and synthetic examples.
-- The Batches route and batch links are known. The exact filter labels, available exports, and recording controls have not been verified in a signed-in portal session and can vary by role.
+Reconcile each extract with portal totals counted on the same basis. Record the export time, covered batches, and any missing batches or pages. Mark an incomplete extract as partial.
+
+Keep exports, case and client IDs, signed links, recordings, transcripts, and patient details in approved access-controlled systems.

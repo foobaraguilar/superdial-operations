@@ -1,21 +1,33 @@
-# Offline renderer input
+# Offline report data
 
-Run `python3 scripts/render_report.py cohort.json report.html` from the skill directory. The output is one HTML file with inline styles, chart code and case data. Use internal source links and de-identified summaries.
+Resolve the customer, production script, metric and UTC window before collecting rows. For “last week” use the previous Monday at 00:00 UTC up to the current Monday, exclusive. Record a dated snapshot for the report. Run `python3 scripts/render_report.py cohort.json report.html` from the skill folder. The generated HTML works offline. QM and Hex links require authorized access.
 
-| JSON key | Contents |
+## Prepare the ledger
+
+1. Use the [portal steps](../qm-superbill-navigation/SKILL.md) for the exact upload, audit record and script. Save literal identifiers only in the restricted investigation workspace. For each attempt, record whether each field was supplied, blank, absent or unavailable. Preserve valid zeroes and leading zeroes.
+2. In Hex, inspect the account's script-level metric and ClickHouse schema. Match the full customer and script IDs. Set the cohort using the documented timestamp. Resolve feedback by episode and metric under the selected grade definition. Record the priority order for assigning one failure group. Keep every positive failure flag separately. Treat reaching a person as context.
+3. Check unique episode and call plus stored attempt keys, coverage by UTC day, and counts before and after each join. Reconcile retries by timestamp. A second attempt with no eligible failed first stays in the full ledger. Use a verified full key or a checked, collision-free mapping for any redacted extracts.
+4. Match field values only within that attempt. Use a documented normalization rule appropriate to the field. Compare whole tokens or complete keypad entries. Track shared identifiers, redactions and fragments. Check the next actual reply and the surrounding conversation. A hold can separate an input from a later rejection. Label model decisions, reviewer comments, inferred stages and speaker lines separately.
+5. Select one path per attempt in each diagram. Document selection priority and coverage. Keep separate flags for patterns elsewhere in the transcript. Compare pattern matches divided by eligible flagged failures with matches divided by eligible unflagged failures. Keep zero denominators unknown. Do not infer a change in success probability from a failure-only sample.
+
+## JSON contract
+
+| Key | Value |
 | --- | --- |
-| title, subtitle, week, scriptId | Customer/script name, expanded script name, UTC date range, production script ID |
-| counts | Integer total, passed, failed and ungraded. Also firstFailed, retried, retryPassed, retryUngraded and noRetry for the in-window first-to-second cohort. |
-| grades | A mapping from exclusive failure code to display name, in assignment order. Include unresolved cases. |
-| cases | One object per failed attempt with call (opaque lookup key), att (recorded ordinal), grade, retry (boolean), bucket and decisions (nonnegative count, or null). Use observed model decision buckets in buckets. For a qualified retry include the failed first attempt in the ledger. |
-| buckets | Ordered list of activity bucket labels, including an unknown label if needed. |
-| Optional case evidence | inputs is an object of de-identified field/value pairs. questions is an array of effective question labels. turns is an ordered array of {speaker, text} copied or faithfully de-identified from the same attempt. flow is an array of four labels for input state, observed bot action, following payer response and assigned failure. Provide flow only with matched inputs, effective questions and verified speaker turns. Use null or omit missing material. |
-| observations | List of {call, att, stage, field, finding, source} for same-attempt observations. Label reviewer evidence explicitly. |
-| reference | {scope, fields, questions}. Scope includes observation date, version provenance and completeness. Each field has name and optional aliases. Each question has alias, text, type and condition. Use an empty array when unavailable. |
-| findings | List of {title, text} with scoped aggregate findings and evidence limits. |
-| improvements | Rows of {problem, action, failed, retry, wins}. Assign candidate pools exclusively before combining rows. The wins column is a hypothetical count. |
-| sources, coverage | Sources is a list of {label, url} with HTTPS evidence links. Coverage is explanatory text on the grading and available evidence for the cohort. |
+| title, subtitle, week, scriptId, robodialerId | Display strings, exact production script and verified QM robodialer ID. Omit the robodialer ID if unavailable. |
+| counts | Nonnegative integers total, passed, failed, ungraded, firstFailed, retried, retryPassed, retryUngraded and noRetry. The rate uses passed divided by total. |
+| grades, buckets | Ordered object mapping exclusive grade codes to labels, and an ordered list of model-activity bucket labels. |
+| cases | One object per failed attempt with call, att (integer ordinal), day (UTC date if known), grade, bucket, decisions (integer or null), retry (true only for a second failure after a failed first), flags (array of overlapping names when available), human (boolean when known). |
+| reference | Object with scope, fields and questions. Include source, date, revision and limitations in scope. Each field has name and aliases (array). Each question has unique string alias, text, type, options (array), required (boolean or unknown), branch, condition, parent (direct alias or empty string) and when (exact activating answer or empty string). Preserve optional guidance and alternateGuidance separately from spoken prompts. Use reference.links to map input names to arrays of related question aliases. A semantic link alone cannot verify substitution. Keep script order. Encode only verified conditions. For unsupported compound logic, provide a labeled partial tree and state the limitation. |
+| fields, fieldSets | Observed fields in the same format as reference.fields. Map each distinct payload key to {label, filled, blank} with arrays of field names. Set case.fieldSet to its key. Other fields are absent. For a partial record give covered as the list of inspected fields. Outside coverage is unknown. Omit the key for an unavailable payload. |
+| case.exchange | {paired, path, inputs, schema, bot, response}. Use four path labels for field context, observed bot action, reply and assigned grade label. Include source positions in bot and response. Mark unavailable stages and set paired false for gaps. |
+| case.traces | One entry per matched field with field, bot, reply, text, optional schema, priority and ambiguous. Include the normalization and rejection rule in traceNote. For the optional matched-field Sankey choose a primaryTrace from traces and set fieldFlow to four path labels ending with the assigned grade. |
+| dialogues | Ordered examples keyed by call and att with day, title, flow (four labels), inputLabel, inputs, schema, question, record, finding, test, note, turns and pair. Each turn has speaker, position, text and optional key (highlight). Pair contains the two zero-based indices of the bot and the later payer reply. Use aliases for supported reference-question links. Mark paraphrases, excerpts and full histories in note. |
+| reviewScope, pairedScope, allScope, traceScope | Each object contains insight, intro and method. Optional label and column customize headings. Provide traceScope only for fieldFlow rows. Use optional extraStudies for separately dated transcripts with label, intro, insight, method, cases in dialogue format, transcript true and supplement true. They never enter weekly counts. |
+| comparisons | Array of {label, flag, signal, note}. Set comparable true only on eligible cases. Supply case.signals from independent transcript checks. Include flag and signal definitions, window and denominators in relNote and matchMethod. |
+| coverage, flagNote, traceNote, inputScope, schemaCounts, relNote, matchMethod, gainNote | Brief scope and method notes for each section. Specify availability, selection rules and scenario assumptions. Optional fieldNotes maps field names to details. Optional schemaNotes contains {title, text, alias, review} with a question alias and a zero-based dialogue index when available. |
+| observations, findings | Same-attempt observations {call, att, stage, field, finding, source} and scoped findings {title, text}. |
+| improvements | Exclusive candidate rows {problem, action, failed, retry, wins}. Assign a candidate once. Count retries within failed. State assumptions in gainNote. |
+| sources | Array of {label, url} with HTTPS links to the actual evidence. |
 
-For the weekly Sankey, include every failure. The spoken-turn view uses only cases with complete linked evidence and states its own denominator. The retry Sankey counts observed first-to-second pairs on the same call. Verify the result against independently aggregated cross-tabs, especially when an export is paginated.
-
-Set optional robodialerId when verified to enable a read-only QM link for each call/attempt. A question may also include branch (status used by the branch filter), required (boolean) and options (allowed answers). Preserve blank and zero input values in restricted evidence. Use de-identified values or presence markers in any report intended for wider circulation.
+Use empty arrays for unavailable evidence. Never use a later definition as proof of a historical branch. Inspect the rendered Sankey, input detail, with/without comparisons, empty filters, retry paths, condition changes and exported JSON before delivery.

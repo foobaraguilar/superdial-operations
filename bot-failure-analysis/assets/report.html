@@ -360,6 +360,122 @@ summary:focus-visible {
     break-inside: avoid;
   }
 }
+#turnScope { max-width: 105ch; }
+.turnFilters label,.turnSelection label { min-width:0; }
+.turnFilters select,.turnSelection select { max-width:100%; width:100%; min-height:38px; }
+.turnFilters button { min-height:38px; }
+.turnSelection label:first-child { flex: 2 1 460px; }
+.turnSelection label:last-child { flex: 1 1 290px; }
+.turnGraph { overflow-x:auto; border:1px solid #d9e1e9; border-radius:8px; padding:8px; }
+#turnCanvas { display:block; min-width:995px; width:100%; }
+#turnCaption { padding-top:8px; min-height:2rem; }
+.caseTitle { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:baseline; }
+#turnDetail { border-top:1px solid #d4dfea; margin-top:18px; padding-top:16px; }
+.bot-report .turnWalk { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; padding:0; list-style:none; margin:12px 0 16px; }
+.turnWalk li { padding:12px 14px; background:#f2f5f9; border-top:3px solid #7e8ea6; overflow-wrap:anywhere; }
+.turnWalk li:nth-child(2) { border-color:#3c6dae; }
+.turnWalk li:nth-child(3) { border-color:#218778; }
+.turnWalk li:last-child { border-color:#af6343; }
+.turnWalk h3 { font-size:16px; }
+.turnWalk p { margin:4px 0 0; }
+.turnLabel { margin:18px 0 8px; color:#243e5d; }
+.bot-report .timeline { list-style:none; padding:0; margin:0 0 14px; }
+.timeline li { padding:10px 14px; display:grid; grid-template-columns:155px 1fr; align-items:start; gap:14px; border-bottom:1px solid #dde4eb; }
+.timeline .bot { background:#f1f6fd; border-left:3px solid #3768a8; }
+.timeline .payer { background:#eef8f5; border-left:3px solid #218778; }
+.timeline b { color:#253c5d; }
+.timeline small { display:block; color:#52677d; }
+.turnCounts { padding:13px 0; border-top:1px solid #d9e1e9; }
+.turnCounts summary { margin-bottom:6px; }
+#turnDetail .analysis { border-left:4px solid #358379; background:#f3f8f8; padding:13px 16px; margin:12px 0; }
+#turnDetail .analysis p { margin-bottom:6px; }
+#turnDetail .analysis p:last-child { margin:0; }
+#turnDetail a { font-weight:600; }
+#turnDetail details { padding:8px 0; }
+#turnDetail code { color:#314968; }
+@media(max-width:850px){.bot-report .turnWalk{grid-template-columns:1fr 1fr}.turnGraph{padding:4px}.turnFilters label{flex:auto}}
+@media(max-width:540px){.bot-report .turnWalk{grid-template-columns:1fr}.timeline li{grid-template-columns:1fr;gap:3px}.turnFilters label{width:100%}}
+
+.studyHeading { display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between; margin-bottom:14px; }
+.studyHeading h2 { margin-bottom:0; }
+.studyHeading label { display:flex; flex-wrap:wrap; align-items:center; gap:9px; color:#3e5871; font-size:14px; font-weight:600; max-width:100%; }
+.studyHeading select { max-width:100%; }
+.turnInsight { color:#203753; font-size:17px; line-height:1.45; font-weight:600; margin:0 0 5px; max-width:90ch; }
+#turnScope { color:#4d6176; font-size:14px; }
+.turnWalk code { font-family:inherit; }
+.turnWalk .small { font-size:13px; }
+#turnDetail .jump { margin:0 0 15px; }
+#turnDetail .jump a { display:inline-block; margin-right:14px; }
+#turnDetail .timeline { max-height:580px; overflow:auto; border:1px solid #dbe3ec; border-radius:6px; }
+.timeline .keyturn { border-left:4px solid #aa653f; background:#fff7ea; }
+#turnDetail .replay { padding-top:10px; }
+#turnDetail .replay h3 { margin:0; }
+#turnDetail .replay .tools { margin:0; }
+#turnDetail .replay .tools button { font-size:13px; }
+
+.inputGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px; padding:6px 0 12px; }
+.inputGrid code { background:#f1f5fa; padding:5px 8px; }
+
+#turnDetail p { max-width: 105ch; }
+#turnWindow { font-size:14px; }
+#turnPath,#turnCase { min-width:0; text-overflow:ellipsis; }
+#turnDetail .tools { margin: 12px 0; }
+#turnDetail .timeline { overscroll-behavior:contain; }
+#turnDetail .timeline li { scroll-margin:8px; }
+#turnDetail .analysis p { max-width:108ch; }
+#turnDetail .turnWalk .small { line-height:1.35; }
+#examples button { font:inherit; text-align:left; }
+#evidence h3 { margin-top:16px; }
+#evidence .panel h3 { margin-top:0; }
+#openTurnGroup { margin:-4px 0 8px; font-size:13px; }
+#sankey select { text-overflow:ellipsis; }
+#sankey .turnInsight { color:var(--navy); }
+.turnFilters label select { max-width:min(280px,78vw); }
+#detail .caseTitle { margin:0 0 10px; }
+#reasonTable { margin-bottom:12px }
+#schemaCounts { font-size:14px }
+#stats { margin-top:18px; }
+#stats strong { font-size:clamp(22px,2.25vw,30px) }
+#stats .stat { padding:10px 14px; }
+#period { font-size:15px }
+@media print { .turnGraph,.timeline,.scroll { max-height:none!important; overflow:visible!important; } #turnCanvas {min-width:0} .turnWalk,.timeline li {break-inside:avoid} }
+.tools label,.tools select,.studyHeading label,.studyHeading select{min-width:0;max-width:100%}
+.tools select{max-width:min(485px,78vw);text-overflow:ellipsis}
+.tabs{gap:4px 19px}
+#bars {display:grid;gap:8px;margin:16px 0}
+#bars button{display:grid;grid-template-columns:minmax(185px,1fr) 1fr 1fr;gap:18px;align-items:center;text-align:left;padding:13px 16px;border-color:#d8e1eb}
+#bars [aria-pressed=true]{background:#f0f5fc;border-color:#2c5c91}
+#bars span,#bars small,.tree small,#walk small{display:block;color:#465d75;font-size:13px}
+#bars i{display:block;height:8px;margin:5px 0;border-radius:3px;background:#dbe3ef}
+#bars i i{background:#416ca9}
+#bars span:last-child i i{background:#26827f}
+#bars b{font-size:15px;color:#1b2b4e}
+#comparison,#fieldTrace,#schemaFocus{margin:14px 0}
+#fieldTrace p,#comparison p{margin:6px 0}
+#flagButtons button{font-size:13px}
+#flagButtons [aria-pressed=true]{background:#1b2b4e;color:white}
+#questions,#walk {margin:12px 0 22px}
+.bot-report .qrow{display:grid;grid-template-columns:minmax(70px,auto) 1fr auto;gap:12px;align-items:baseline;padding:12px 8px;border-bottom:1px solid #dce4ed;overflow-wrap:anywhere}
+.qrow b{color:#1c3456}
+.qrow select {max-width:min(410px,78vw)}
+.tree details{border-left:2px solid #d7e2f0;padding:0 0 0 14px;margin:0 0 0 7px}
+.tree details>summary{background:#f4f7fb;padding:10px;font-size:15px;margin:6px 0;font-weight:bold;color:#233f66}
+.tree details>summary small{font-weight:normal;margin:4px 0 0 18px}
+.tree code,#walk code{font-size:13px;font-weight:700;color:#245c83}
+#walk .qrow{border-left:3px solid #5985bb;padding:14px;margin:6px 0;background:#f5f8fb}
+#walk .answered{border-color:#218778;background:#eff8f6}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto;background:#f3f6fa;padding:14px}
+#schemaFocus button,#walk button,.tree button{font-size:13px;margin:4px 4px 4px 0}
+#schemaFocus article{border-left:3px solid #b36b36;background:#fcf6ef;padding:10px 16px;margin:10px 0}
+#schemaFocus p{margin:2px 0 6px}
+#fields{max-height:75vh}
+#fields td,#detail p{overflow-wrap:anywhere}
+#fields td:first-child{min-width:170px}
+#traceDetail,#compareDetail{margin-bottom:19px}
+#turnDetail .timeline{min-height:120px}
+#turnWindow{max-width:min(80vw,420px)}
+@media(max-width:770px){#bars button,.bot-report .qrow{grid-template-columns:1fr;gap:6px}.tree details{margin-left:0;padding-left:5px}.tabs{font-size:14px}.stat{min-width:0}}
+
 </style>
 </head>
 <body>
@@ -370,10 +486,40 @@ summary:focus-visible {
 <p class="scope" id="subtitle"></p>
 <div class="stats" id="stats"></div>
 </header>
-<nav class="tabs" aria-label="Report sections"><a href="#sankey">Failure Sankey</a><a href="#attempts">Failed attempts</a><a href="#evidence">Evidence</a><a href="#schema">Inputs &amp; schema</a><a href="#fixes">Changes to test</a>
-</nav>
+<nav class="tabs" aria-label="Review sections"><a href="#sankey">Failure Sankey</a><a href="#evidence">Script &amp; transcript evidence</a><a href="#failures">Failures</a><a href="#path">Script walkthrough</a><a href="#inputs">Input fields</a><a href="#schema">Question schema</a><a href="#weekly">Retries &amp; activity</a><a href="#fixes">Changes to test</a></nav>
 <section id="sankey">
-<h2>Where failed attempts ended</h2>
+  <div class="studyHeading"><h2>From call inputs to failure flags</h2>
+    <label>Coverage<select id="turnWindow"></select></label></div>
+  <div id="turnInsight" class="turnInsight"></div>
+  <p id="turnScope" class="lead"></p>
+  <div class="tools turnFilters">
+    <label>Input<select id="inputFilter"></select></label>
+    <label>Bot turn<select id="turnFilter"></select></label>
+    <label>Recorded failure<select id="failureFilter"></select></label>
+    <label>Attempt<select id="ordinalFilter"></select></label>
+    <button type="button" id="clearTurns">Reset</button>
+  </div>
+  <p id="turnCount" class="small"></p>
+  <div class="turnGraph">
+    <canvas id="turnCanvas" aria-label="Call inputs, bot turn, payer reply and recorded failure. The same paths and counts are available in the path menu and table below."></canvas>
+  </div>
+  <p id="turnCaption" class="small" aria-live="polite"></p>
+  <details class="turnCounts"><summary id="flagSummary"></summary><p class="small">A failed attempt can have several flags. The Sankey counts each attempt once.</p><div class="table-wrap" id="flagTable"></div></details>
+  <div class="tools turnSelection">
+    <label>Inspect a path<select id="turnPath"></select></label>
+    <label>Example attempt<select id="turnCase"></select></label>
+  </div>
+  <div class="tools"><button id="openTurnGroup"></button><button id="saveGraph">Download diagram (PNG)</button></div><div id="turnDetail" aria-live="polite"></div>
+  <details class="turnCounts"><summary>Show all matching paths and counts</summary>
+    <div class="table-wrap" id="turnTable"></div>
+  </details>
+  <details class="turnCounts"><summary>How these exchanges were selected</summary>
+    <p id="turnMethod"></p>
+  </details>
+</section>
+
+<section id="weekly" hidden>
+<h2>Retries and model activity</h2>
 <p class="lead" id="flowintro"></p>
 <div class="tools">
 <label>Flow<select id="mode"></select></label>
@@ -384,37 +530,67 @@ summary:focus-visible {
 <details><summary>Show counts as a table</summary>
 <div id="flowtable" class="table-wrap"></div></details>
 </section>
-<section hidden id="attempts">
-<h2>Failed attempt explorer</h2>
+<section hidden id="failures">
+<h2>Why bots stopped</h2><p id="flagNote"></p><div class="tools" id="flagButtons"></div><h3>All failed bot attempts</h3>
 <p class="lead">Search a call, select a failure reason or open a path from the diagram. Select an attempt to inspect its evidence.</p>
 <div class="tools">
 <label>Call ID<input id="search" type="search" placeholder="Search by call ID"></label>
 <label>Assigned failure<select id="reason"></select></label>
-<label>Attempts<select id="attemptScope"><option value="all">All failures</option><option value="retry">Failed second attempts after a failed first</option></select></label><button id="reset">Clear filters</button></div>
+<label>Attempts<select id="attemptScope"><option value="all">All failures</option><option value="retry">Failed second attempts after a failed first</option></select></label><button id="saveCases">Download filtered attempts (JSONL)</button><button id="reviewedOnly">Reviewed conversations</button><button id="reset">Clear filters</button></div>
 <div id="subset" class="small"></div>
 <div id="attemptlist" class="table-wrap"></div>
 <div class="pager"><button id="prev">Previous</button><span id="pageno"></span><button id="next">Next</button></div>
 <div id="detail" class="panel call-detail" hidden tabindex="-1"></div>
 </section>
 <section hidden id="evidence">
-<h2>What the records support</h2>
+<h2>What the transcripts show about the failures</h2>
 <p class="lead" id="coverage"></p>
-<div id="findings" class="two"></div>
-<h3 class="subhead">Examples from individual attempts</h3>
-<div id="examples"></div>
+<h3>Trace an input through the conversation</h3>
+<p class="small" id="traceNote"></p>
+<div class="tools"><label>Field<select id="traceField"></select></label><label>Attempt<select id="traceCase"></select></label></div>
+<div id="traceDetail"></div>
+<h3>How often the same pattern appears with and without each flag</h3>
+<p class="small" id="relNote"></p>
+<div id="bars"></div>
+<div class="panel" id="comparison">
+<div id="compareHeading"></div>
+<div class="tools"><label>Comparison group<select id="compareGroup"><option value="with">With the flag</option><option value="without">Without the flag</option></select></label>
+<label>Matching attempt<select id="comparePick"></select></label></div>
+<div id="compareDetail"></div></div>
+<details><summary>How to read these comparisons</summary><p id="matchMethod"></p></details>
+<h3>What to check next</h3><div id="findings" class="two"></div><div id="observed" class="two"></div>
+<h3>Failure reasons and retries</h3><div id="reasonTable" class="table-wrap"></div><p id="retryNote" class="small"></p>
+<h3>Reviewed conversations</h3>
+<div id="examples" class="table-wrap"></div>
+</section>
+<section hidden id="path">
+<h2>Follow the script from start to finish</h2>
+<p id="walkScope" class="lead"></p>
+<div class="tools"><button id="walkReset">Reset answers</button><a href="#inputs">Check inputs</a><a href="#schema">Open the full tree</a></div>
+<p id="walkCount" class="panel evidence" aria-live="polite"></p>
+<div id="walk"></div>
+</section>
+<section hidden id="inputs">
+<h2 id="fieldHeading">Observed input fields</h2>
+<p class="lead" id="inputScope"></p>
+<div class="tools"><label>Find an input or alias<input type="search" id="fieldSearch" placeholder="Field name or alias"></label>
+<button id="saveFields">Download field summary</button></div>
+<div class="panel" id="fieldTrace"></div>
+<div id="fields" class="table-wrap scroll"></div>
 </section>
 <section hidden id="schema">
-<h2>Call inputs and conversation schema</h2>
+<div class="studyHeading"><h2>Question schema</h2><div><a href="#inputs">Input fields</a> · <a href="#evidence">Compare failure flags</a></div></div>
 <p class="lead" id="refscope"></p>
 <div id="schemaCounts" class="panel evidence"></div>
-<div class="tools">
-<label>Find a field or question<input type="search" id="schemaSearch" placeholder="Search names and branches"></label></div>
-<h3 id="fieldHeading">Input fields</h3>
-<div id="fields" class="table-wrap scroll"></div>
+<div id="schemaFocus"></div>
+<div class="tools"><label>Find a question or condition<input type="search" id="schemaSearch" placeholder="Alias, text or condition"></label>
+<label>Branch<select id="branch"></select></label>
+<button id="openAll">Expand all</button><button id="collapse">Collapse</button>
+<a href="#path">Try the script</a></div>
 <h3 class="subhead" id="questionHeading">Questions and branches</h3>
-<div class="tools">
-<label>Status branch<select id="branch"></select></label></div>
-<div id="questions" class="table-wrap scroll"></div>
+<div id="questions" class="tree"></div>
+<details class="turnCounts"><summary>View question schema as JSON</summary>
+<div class="tools"><button id="copySchema">Copy JSON</button><button id="saveSchema">Download JSON</button><span class="small" id="copied"></span></div><pre id="schemaJson"></pre></details>
 </section>
 <section hidden id="fixes">
 <h2>Changes to test</h2>
@@ -433,25 +609,25 @@ const pct = (n, base) => base ? (100 * n / base).toFixed(1) + "%" : "—";
 const amount = (n) => Number(n).toLocaleString("en-US");
 const key = (a) => JSON.stringify([a.call, a.att]);
 const byKey = new Map(all.map((a) => [key(a), a]));
-const retries = all.filter((a) => a.retry), matched = all.filter((a) => Array.isArray(a.flow)), grade = (a) => d.grades[a.grade];
+const retries = all.filter((a) => a.retry), grade = (a) => d.grades[a.grade];
 const measure = (n) => n === null || n === void 0 ? "Unknown" : String(n);
 const listOpts = (node, items) => node.replaceChildren(...items.map(([value, label]) => new Option(label, value)));
 const write = (id, x) => el(id).textContent = x;
 const table = (headers, rows, numeric = []) => "<table><thead><tr>" + headers.map((v, i) => '<th scope="col" class="' + (numeric.includes(i) ? "num" : "") + '">' + esc(v) + "</th>").join("") + "</tr></thead><tbody>" + rows.map((r) => "<tr>" + r.map((v, i) => '<td class="' + (numeric.includes(i) ? "num" : "") + '">' + v + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
 const first = (a) => byKey.get(JSON.stringify([a.call, 1]));
-const pages = ["sankey", "attempts", "evidence", "schema", "fixes"];
+const pages = ["sankey","weekly","path","inputs", "failures", "evidence", "schema", "fixes"];
 let visibleRows = [], page = 0, allowed = null, reasonForSubset = "", currentRows = [], pathData = [], chartStages = [], pick = null;
 const limit = 18;
 function showSection() {
   const id = location.hash.slice(1);
-  const active = pages.includes(id) ? id : "sankey";
+  const active = id === "attempts" ? "failures" : pages.includes(id) ? id : "sankey";
   for (const p of pages) el(p).hidden = p !== active;
   document.querySelectorAll(".tabs a").forEach((a) => a.hash === "#" + active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  if (active === "attempts") drawAttempts();
+  if (active === "failures") drawAttempts();
 }
 window.addEventListener("hashchange", showSection);
 function openSection(id) {
-  location.hash = id;
+  location.hash = "#"+id;
   showSection();
 }
 write("period", d.week);
@@ -459,7 +635,7 @@ write("title", d.title);
 write("subtitle", d.subtitle);
 el("stats").innerHTML = [[pct(c.passed, c.total), "Bot completion · " + amount(c.passed) + " of " + amount(c.total) + " attempts"], [amount(c.failed), "Failed attempts"], [amount(retries.length), "Failed again · " + amount(c.retried) + " second attempts"], [pct(retries.length, c.retried), "Failure rate on those retries"]].map(([n, s]) => '<div class="stat"><strong>' + esc(n) + "</strong><span>" + esc(s) + "</span></div>").join("");
 el("sources").innerHTML = "Sources " + d.sources.map((s) => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>").join(" · ");
-listOpts(el("mode"), [...matched.length ? [["spoken", "Inputs → bot turn → payer reply → failure"]] : [], ["activity", "Model activity → recorded failure"], ["repeat", "First failure → second failure"]]);
+listOpts(el("mode"), [["repeat", "First failure → second failure"], ["activity", "Model activity → recorded failure"]]);
 listOpts(el("reason"), [["", "All failure reasons"], ...Object.entries(d.grades)]);
 const palette = ["#26827f", "#5773b6", "#c27c36", "#8c68a8", "#3c849d", "#b76166", "#778593", "#a38d43"];
 const color = (label) => {
@@ -471,11 +647,10 @@ function rebuild() {
   const mode = el("mode").value, paired = mode === "repeat";
   el("cohortlabel").hidden = paired;
   currentRows = paired ? retries : el("cohort").value === "retry" ? retries : all;
-  if (mode === "spoken") currentRows = currentRows.filter((a) => a.flow);
-  chartStages = paired ? ["First failed attempt", "Second failed attempt"] : mode === "spoken" ? ["Input evidence", "Bot action", "Payer response", "Assigned failure"] : ["Model decisions in the attempt", "Assigned failure"];
-  pathData = currentRows.map((a) => ({ a, labels: paired ? [grade(first(a)), grade(a)] : mode === "spoken" ? a.flow : [a.bucket, grade(a)] }));
-  write("flowintro", paired ? "Both attempts failed on the same call during the reporting week. Select a band to see which calls changed failure reason or repeated it." : mode === "spoken" ? "Follow verified exchanges from delivered inputs to a recorded failure. Select a band to inspect the matching attempts." : "Follow each attempt from its number of model decisions to its recorded failure. Select a band to see the individual attempts.");
-  write("flowfoot", paired ? c.firstFailed + " first attempts failed. " + c.retried + " had a second attempt in the week. " + retries.length + " failed again, " + c.retryPassed + " completed and " + c.retryUngraded + " were ungraded. " + c.noRetry + " had no in-week second attempt." : mode === "spoken" ? "Only attempts with linked inputs, effective questions and a bot/payer exchange enter this view. All failures remain available in the explorer." : "A model decision can be speech, a keypad action, listening or waiting. The count measures activity across the attempt. Ribbon width represents the number of failed attempts.");
+  chartStages = paired ? ["First failed attempt", "Second failed attempt"] : ["Model decisions in the attempt", "Assigned failure"];
+  pathData = currentRows.map(a=>({a,labels:[paired ? grade(first(a)) : a.bucket, grade(a)]}));
+  write("flowintro", paired ? "Both attempts failed on the same call during the reporting week. Select a band to see which calls changed failure reason or repeated it." : "Follow each attempt from its number of model decisions to its recorded failure. Select a band to see the individual attempts.");
+  write("flowfoot", paired ? c.firstFailed + " first attempts failed. " + c.retried + " had a second attempt in the week. " + retries.length + " failed again, " + c.retryPassed + " completed and " + c.retryUngraded + " were ungraded. " + c.noRetry + " had no in-week second attempt." : "A model decision can be speech, a keypad action, listening or waiting. The count measures activity across the attempt. Ribbon width represents the number of failed attempts.");
   pick = null;
   drawChart();
   drawSelection();
@@ -587,7 +762,7 @@ function drawSelection() {
     clearControls();
     allowed = new Set(rows.map(key));
     reasonForSubset = title;
-    openSection("attempts");
+    openSection("failures");
   };
 }
 el("mode").onchange = el("cohort").onchange = rebuild;
@@ -603,6 +778,7 @@ function clearControls() {
 function drawAttempts() {
   const reason = el("reason").value, scope = el("attemptScope").value, term = el("search").value.trim().toLowerCase();
   visibleRows = all.filter((a) => (!allowed || allowed.has(key(a))) && (!reason || a.grade === reason) && (scope !== "retry" || a.retry) && (!term || a.call.toLowerCase().includes(term)));
+  el("saveCases").disabled=!visibleRows.length;
   const totalPages = Math.max(1, Math.ceil(visibleRows.length / limit));
   page = Math.min(page, totalPages - 1);
   write("subset", (reasonForSubset ? reasonForSubset + " · " : "") + visibleRows.length + " matching attempts");
@@ -613,26 +789,113 @@ function drawAttempts() {
   el("prev").disabled = !page;
   el("next").disabled = page + 1 >= totalPages;
 }
-function inspect(a) {
-  const box = el("detail"), obs = d.observations.filter((o) => o.call === a.call && o.att === a.att), history = all.filter((z) => z.call === a.call).sort((u, v) => u.att - v.att);
-  const block = (t, body) => '<div class="line"><b>' + esc(t) + "</b>" + body + "</div>";
-  const fields = a.inputs == null ? "Exact delivered values unavailable for this attempt." : Object.entries(a.inputs).map(([f, v]) => esc(f) + " = " + esc(v === null ? "null" : String(v) === "" ? "(blank)" : v)).join("<br>") || "The delivery record contains no fields.";
-  box.innerHTML = '<h3>Call <span class="callid">' + esc(a.call) + "</span> · attempt " + a.att + "</h3>" + block("When the call was placed", fields) + block("Question schema", a.questions?.length ? a.questions.map(esc).join("<br>") : "The questions and branch sent on this attempt are unavailable.") + block("Bot and payer turns", a.turns?.length ? a.turns.map((t, i) => esc(t.speaker) + " · " + (i + 1) + " · " + esc(t.text)).join("<br>") : "Spoken turns are unavailable. Hex recorded " + esc(measure(a.decisions)) + " model decisions during this attempt.") + obs.map((o) => block(o.stage + " · " + o.field, esc(o.finding) + ' <span class="tag">' + esc(o.source) + "</span>")).join("") + block("Recorded failure", esc(grade(a))) + block("Failed attempts on this call", history.map((z) => "Attempt " + z.att + " · " + esc(grade(z))).join("<br>")) + '<span class="small lookup">QM lookup: Outbound → Audit → Load specific call. Select the customer, enter this call ID and attempt number, then open the read-only record.</span>';
-  if (d.robodialerId) {
-    const url = new URL("https://qm-portal.web.app/agents/audit");
-    url.search = new URLSearchParams({ robodialerId: d.robodialerId, callId: a.call, attemptId: String(a.att), autoLoad: "readOnly" });
-    const link = document.createElement("a");
-    link.className = "lookup";
-    link.href = url.href;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "Open this attempt in QM";
-    box.append(link);
-  }
-  box.hidden = false;
-  box.focus({ preventScroll: true });
-  box.scrollIntoView({ block: "nearest" });
+const detailsByKey = new Map(d.dialogues.map(row => [key(row), row]));
+const studyRows=all.map(a=>({...a,flow:a.exchange?.path||['Input unavailable','No paired bot turn','No paired reply',grade(a)]}));
+const studies = [
+  {
+    label: 'Reviewed conversations',
+    cases: d.dialogues,
+    ...d.reviewScope
+  },
+  {
+    label: 'All paired exchanges',
+    cases: all.filter(row => row.exchange?.paired).map(row => ({...row, flow: row.exchange.path})),
+    ...d.pairedScope
+  },
+  {label:'All failed attempts',cases:studyRows,...d.allScope},
+  ...(d.extraStudies||[])
+];
+if(d.traceScope)studies.push({label:'Verified field uses',cases:all.filter(a=>a.fieldFlow).map(a=>({...a,flow:a.fieldFlow})),fieldStudy:true,...d.traceScope});
+listOpts(el('turnWindow'),studies.map((study,i)=>[String(i), study.label+' ('+amount(study.cases.length)+')']).filter(([index])=>index==='2'||studies[+index].cases.length));
+function viewDetails(row) {
+  openSection('sankey');
+  viewer = showTurnStudy(0, row);
+  el('turnDetail').scrollIntoView({block:'start'});
 }
+function viewAttempt(row) {
+  clearControls();
+  el('search').value=row.call;
+  openSection('failures');
+  inspect(row);
+}
+function exchangeSummary(a) {
+  const pair=a.exchange;
+  const fields=pair?.inputs||'No delivery record available.';
+  const schema=pair?.schema||'No historical schema available for this attempt.';
+  const isPaired=pair?.paired;
+  const info=(title,text)=>'<li><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p></li>';
+  return '<ol class="turnWalk">'+
+    info('Inputs and schema',fields+' '+schema)+
+    info('Bot turn',isPaired?pair.bot:'No verified bot and payer pair.')+
+    info('Payer or IVR',isPaired?pair.response:'The reply could not be matched.')+
+    info('Recorded failure',grade(a))+'</ol>';
+}
+function showRollupExample(example,isField) {
+  const detail=detailsByKey.get(key(example));
+  el('turnDetail').innerHTML='<div class="caseTitle"><h3>'+esc(example.day?example.day+' UTC':d.week)+' · Attempt '+example.att+
+    '</h3>'+qmLink(example)+'</div>'+
+    '<p class="small">Call <code>'+esc(example.call)+'</code> · '+(isField?'Field match in the retained history.':example.exchange?.paired?'Labels summarize the selected speaker pair.':'No verified pair of speaker lines.')+'</p>'+
+    (isField?'<ol class="turnWalk">'+['Input','Bot turn','Following reply','Recorded failure'].map((label,i)=>'<li><h3>'+label+'</h3>'+esc([example.flow[0],example.primaryTrace.bot,example.primaryTrace.reply,example.flow[3]][i])+'</li>').join('')+'</ol><p>'+esc(example.exchange?.schema)+'</p>':exchangeSummary(example))+evidenceFor(example)+'<div class="tools"><button id="goToAttempt">See attempt history</button>'+
+    (detail?'<button id="readFullExample">Read the reviewed exchange</button>':'')+'</div>';
+  el('goToAttempt').onclick=()=>viewAttempt(example);
+  if(detail)el('readFullExample').onclick=()=>viewDetails(detail);
+}
+function qmLink(a){
+  if(!d.robodialerId)return '';
+  return '<a href="'+esc(qmURL(a))+'" target="_blank" rel="noopener">Open attempt in QM ↗</a>';
+}
+function qmURL(a) {
+  const params = new URLSearchParams({robodialerId:d.robodialerId,callId:a.call,attemptId:String(a.att),autoLoad:'readOnly'});
+  return 'https://qm-portal.web.app/agents/audit?'+params;
+}
+function inspect(a) {
+  const box=el('detail');
+  const transcript=detailsByKey.get(key(a));
+  const history=all.filter(row=>row.call===a.call).sort((a,b)=>a.att-b.att);
+  const outcome=a.retry?'Second attempt after a failed first attempt.':'';
+  box.innerHTML='<div class="caseTitle"><h3>Attempt '+a.att+' · '+esc(a.day?a.day+' UTC':d.week)+'</h3>'+
+    qmLink(a)+'</div>'+
+    '<p class="small"><code>'+esc(a.call)+'</code> · '+measure(a.decisions)+' model decisions. '+esc(outcome)+'</p>'+
+    exchangeSummary(a)+evidenceFor(a)+
+    (transcript?'<p><b>'+esc(transcript.title)+'</b> '+esc(transcript.finding)+'</p><button id="replayCase">Review speaker turns</button>':'')+
+    '<h3 class="subhead">Failed attempts on this call</h3><div class="tools">'+history.map((row,i)=>
+      '<button data-history="'+i+'" '+(key(row)===key(a)?'disabled':'')+'>Attempt '+row.att+' · '+esc(grade(row))+'</button>').join('')+'</div>';
+  if(transcript)el('replayCase').onclick=()=>viewDetails(transcript);
+  box.querySelectorAll('[data-history]').forEach(btn=>btn.onclick=()=>inspect(history[+btn.dataset.history]));
+  box.hidden=false;
+  box.focus({preventScroll:true});
+  box.scrollIntoView({block:'start'});
+}
+function chooseExamples() {
+  clearControls();
+  allowed=new Set(detailsByKey.keys());
+  reasonForSubset='Reviewed conversations';
+  drawAttempts();
+}
+el('reviewedOnly').hidden=!detailsByKey.size;
+el('reviewedOnly').onclick=chooseExamples;
+write('coverage',d.coverage);
+el('findings').innerHTML=d.findings.map(row=>'<article class="panel"><h3>'+esc(row.title)+'</h3><p>'+esc(row.text)+'</p></article>').join('');
+const reasonTotals=Object.entries(d.grades).map(([id,label])=>{
+  const group=all.filter(a=>a.grade===id),seconds=group.filter(a=>a.retry);
+  return [label,group.length,seconds.length,seconds.filter(a=>first(a).grade===id).length,id,new Set(group.map(a=>a.call)).size];
+}).sort((a,b)=>b[1]-a[1]);
+const sameReason = retries.filter(a=>a.grade===first(a).grade).length;
+const countButton=(id,kind,n)=>n?'<button class="rowlink" data-grade="'+esc(id)+'" data-kind="'+kind+'">'+amount(n)+'</button>':'0';
+el('reasonTable').innerHTML=table(['Assigned failure','All failures','Share','Distinct calls','Failed retries','Same reason twice'],
+  [...reasonTotals.map(([label,n,r,s,id,ncalls])=>[esc(label),countButton(id,'all',n),pct(n,c.failed),amount(ncalls),countButton(id,'retry',r),countButton(id,'same',s)]),
+   ['<b>Total</b>',amount(c.failed),'100%',amount(new Set(all.map(a=>a.call)).size),amount(retries.length),amount(sameReason)]],[1,2,3,4,5]);
+el('reasonTable').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const {grade:id,kind}=b.dataset;
+  subset(all.filter(a=>a.grade===id && (kind==='all'||a.retry && (kind==='retry'||first(a).grade===id))),d.grades[id]+(kind==='same'?' twice':kind==='retry'?' on retry':''));
+});
+write('retryNote',amount(c.firstFailed)+' first attempts failed. '+amount(c.retried)+' had an in-week second attempt, including '+
+  amount(c.retryPassed)+' completions, '+amount(retries.length)+' failures and '+amount(c.retryUngraded)+' ungraded. '+amount(c.noRetry)+' had no in-week second attempt.');
+el('examples').innerHTML=table(['Reviewed example','UTC date','Attempt','Failure group'],
+  d.dialogues.map((a,i)=>['<button class="rowlink" data-example="'+i+'">'+esc(a.title)+'</button>',esc(a.day),a.att,esc(a.flow[3])]),[2]);
+el('examples').querySelectorAll('[data-example]').forEach(btn=>btn.onclick=()=>viewDetails(d.dialogues[+btn.dataset.example]));
+write('schemaCounts',d.schemaCounts);
+
 el("prev").onclick = () => {
   page--;
   drawAttempts();
@@ -650,39 +913,539 @@ for (const id of ["search", "reason", "attemptScope"]) el(id).addEventListener(i
   el("detail").hidden = true;
   drawAttempts();
 });
-write("coverage", d.coverage);
-el("findings").innerHTML = d.findings.map((f) => '<article class="panel"><h3>' + esc(f.title) + "</h3><p>" + esc(f.text) + "</p></article>").join("");
-const observations = d.observations;
-el("examples").innerHTML = observations.length ? observations.map((o, i) => '<article class="panel"><h3>' + esc(o.stage) + " · " + esc(o.field) + "</h3><p>" + esc(o.finding) + '</p><p class="small">' + esc(o.source) + " · attempt " + o.att + '</p><button data-example="' + i + '">Inspect this attempt</button></article>').join("") : '<p class="small">No individual reviewer observation was available.</p>';
-el("examples").querySelectorAll("[data-example]").forEach((b) => b.onclick = () => {
-  const o = observations[+b.dataset.example];
-  clearControls();
-  el("search").value = o.call;
-  openSection("attempts");
-  inspect(byKey.get(key(o)));
-});
 write("refscope", d.reference.scope);
-write("schemaCounts", all.filter((a) => a.inputs != null).length + " of " + all.length + " failed attempts have delivered input values in this report. " + all.filter((a) => a.questions?.length).length + " have historical questions. " + all.filter((a) => a.turns?.length).length + " have spoken-turn evidence.");
-const branchOptions = [...new Set(d.reference.questions.map((q) => q.branch).filter(Boolean))];
-listOpts(el("branch"), [["", "All branches"], ...branchOptions.map((b) => [b, b])]);
-el("branch").onchange = drawSchema;
-write("fieldHeading", "Input fields · " + d.reference.fields.length);
-write("questionHeading", "Questions and branches · " + d.reference.questions.length);
-function drawSchema() {
-  const q = el("schemaSearch").value.toLowerCase().trim(), fits = (x) => Object.values(x).some((v) => String(v ?? "").toLowerCase().includes(q));
-  const ref = d.reference;
-  const fieldRows = ref.fields.filter(fits).map((f) => [esc(f.name), esc(Array.isArray(f.aliases) ? f.aliases.join(", ") : f.aliases || "—")]);
-  const questionRows = ref.questions.filter((x) => fits(x) && (!el("branch").value || x.branch === el("branch").value)).map((x) => [esc(x.alias), esc(x.text) + (x.options?.length ? '<br><span class="small">Choices: ' + x.options.map(esc).join(" / ") + "</span>" : ""), esc(x.type || "Unspecified") + (typeof x.required === "boolean" ? '<br><span class="small">' + (x.required ? "Required" : "Optional") + "</span>" : ""), esc(x.condition || "Unspecified")]);
-  el("fields").innerHTML = fieldRows.length ? table(["Input name", "Alternate names"], fieldRows) : '<p class="empty">' + (q ? "No matching input names." : "No input definition was available.") + "</p>";
-  el("questions").innerHTML = questionRows.length ? table(["Question", "Meaning", "Answer type", "Branch or condition"], questionRows) : '<p class="empty">' + (q ? "No matching questions." : "No versioned question definition was available.") + "</p>";
+// All filters use the call and recorded attempt together. Counts never expand by flag.
+const ref=d.reference, qs=ref.questions, fieldList=d.fields || ref.fields;
+const reviews=d.dialogues, hasFlag=(a,f)=>(a.flags||[]).includes(f);
+const flagNames=[...new Set(all.flatMap(a=>a.flags||[]))].sort((a,b)=>all.filter(r=>hasFlag(r,b)).length-all.filter(r=>hasFlag(r,a)).length);
+function subset(rows,title){
+  clearControls();allowed=new Set(rows.map(key));reasonForSubset=title;openSection('failures');
 }
-el("schemaSearch").oninput = drawSchema;
+function saveFile(name,body,mime='application/json'){
+  const url=URL.createObjectURL(new Blob([body],{type:mime}));
+  const a=document.createElement('a');a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+el('saveCases').onclick=()=>saveFile('failed-attempts.jsonl',visibleRows.map(a=>JSON.stringify({...a,fields:fieldList.map(f=>[f.name,fieldState(a,f.name)]),review:detailsByKey.get(key(a))})).join('\n')+'\n','application/x-ndjson');
+el('saveGraph').onclick=()=>{const a=document.createElement('a');a.download='failure-sankey.png';a.href=el('turnCanvas').toDataURL();a.click()};
+function countsByFlag(rows) {
+  const known=rows.filter(a=>Array.isArray(a.flags));
+  const groups=flagNames.map(f=>[f,known.filter(a=>hasFlag(a,f))]);
+  groups.push(['Multiple flags',known.filter(a=>a.flags.length>1)],['No tracked flag',known.filter(a=>!a.flags.length)]);
+  if(known.length!==rows.length)groups.push(['No flag record',rows.filter(a=>!a.flags)]);
+  return groups.filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
+}
+function showFlags(rows){
+  const groups=countsByFlag(rows);
+  el('flagTable').innerHTML=table(['Flag or coverage','Attempts','Share of selection','Distinct calls','Failed retries'],
+    groups.map(([f,items])=>[esc(f),amount(items.length),pct(items.length,rows.length),amount(new Set(items.map(a=>a.call)).size),amount(items.filter(a=>a.retry).length)]),[1,2,3,4]);
+  write('flagSummary','Individual failure flags · '+amount(rows.length)+' selected attempts');
+}
+const flagGroups=countsByFlag(all);
+el('flagButtons').innerHTML=flagGroups.map(([f,rows],i)=>'<button data-flag="'+i+'">'+esc(f)+' · '+amount(rows.length)+'</button>').join('');
+el('flagButtons').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const [name,rows]=flagGroups[+b.dataset.flag];subset(rows,name);
+});
+write('flagNote',d.flagNote||'An attempt can have several flags. The assigned failure groups count each attempt once.');
+function caseLink(a,id){
+  const review=detailsByKey.get(key(a));
+  return '<div class="tools"><button id="'+id+'Open">Inspect attempt '+a.att+'</button>'+(review?'<button id="'+id+'Turns">Read speaker turns</button>':'')+'</div>';
+}
+function wireCase(a,id){
+  el(id+'Open').onclick=()=>viewAttempt(a);
+  const review=detailsByKey.get(key(a));
+  if(review)el(id+'Turns').onclick=()=>viewDetails(review);
+}
+function fieldState(a,name) {
+  if(!a.fieldSet)return 'Unknown';
+  const set=d.fieldSets[a.fieldSet];
+  return set.filled.includes(name)?'Supplied':set.blank.includes(name)?'Blank':set.covered&&!set.covered.includes(name)?'Unknown':'Absent';
+}
+function evidenceFor(a) {
+  const set=d.fieldSets?.[a.fieldSet];
+  const display=items=>items.length?items.map(esc).join(' · '):'None';
+  const obs=d.observations.filter(o=>key(o)===key(a));
+  return '<p class="small"><b>Flags</b> '+(a.flags?display(a.flags):'Unavailable')+(a.human?' · Reached a person':'')+'</p>'+
+    (set?'<details><summary>'+esc(set.label)+' · '+set.filled.length+' populated</summary><p>'+display(set.filled)+'</p><p><b>Blank</b> '+display(set.blank)+'</p><p><b>Absent from recorded set</b> '+display(fieldList.filter(f=>fieldState(a,f.name)==='Absent').map(f=>f.name))+'</p></details>':'')+
+    (a.traces||[]).map(t=>'<p><b>'+esc(t.field)+'</b> · '+esc(t.bot)+' → '+esc(t.reply)+'<br><span class="small">'+esc(t.text)+'</span></p>').join('')+
+    obs.map(o=>'<p><b>'+esc(o.field)+'</b> '+esc(o.finding)+' <small>'+esc(o.source)+'</small></p>').join('');
+}
+const fieldSummary=fieldList.map(({name,aliases})=>{
+  const rows=all.filter(a=>fieldState(a,name)==='Supplied');
+  const counts=Object.keys(d.grades).map(g=>[d.grades[g],rows.filter(a=>a.grade===g).length]).sort((x,y)=>y[1]-x[1]);
+  return {name,aliases:aliases||[],supplied:rows.length,blank:all.filter(a=>fieldState(a,name)==='Blank').length,
+    absent:all.filter(a=>fieldState(a,name)==='Absent').length,unknown:all.filter(a=>fieldState(a,name)==='Unknown').length,
+    matches:all.filter(a=>a.traces?.some(t=>t.field===name)).length,top:rows.length?counts[0].join(' · '):'—'};
+});
+write('fieldHeading','Input fields · '+fieldList.length);
+write('inputScope',d.inputScope);
+el('saveFields').onclick=()=>saveFile('observed-inputs.json',JSON.stringify({scope:d.inputScope,fields:fieldSummary},null,2));
+function fieldView(name){
+  const rows=all.filter(a=>fieldState(a,name)==='Supplied'), traced=all.filter(a=>a.traces?.some(t=>t.field===name));
+  const info=d.fieldNotes?.[name];
+  const related=(ref.links?.[name]||[]).map(alias=>qs.find(q=>q.alias===alias)).filter(Boolean);
+  const links=related.map(q=>'<button data-alias="'+esc(q.alias)+'">Q'+esc(q.alias)+' · '+esc(q.branch||q.text)+'</button>').join('');
+  el('fieldTrace').innerHTML='<h3>'+esc(name)+'</h3><p>'+esc(info||'A populated field alone cannot establish that the bot used the correct value.')+'</p>'+
+    '<div class="tools">'+['Supplied','Absent','Blank','Unknown'].map(state=>{
+    const n=all.filter(a=>fieldState(a,name)===state).length;
+    return n?'<button data-state="'+state+'">'+state+' · '+amount(n)+'</button>':'';
+  }).join('')+links+(traced.length?'<button id="traceThis">Trace field in '+amount(traced.length)+' attempts</button>':'')+'</div>'+
+    (rows.length?'<p class="small">Assigned failures with this field populated · '+Object.keys(d.grades).map(g=>[d.grades[g],rows.filter(a=>a.grade===g).length]).filter(x=>x[1]).map(([f,n])=>esc(f)+' '+amount(n)).join(' · ')+'</p>':'');
+  el('fieldTrace').querySelectorAll('[data-state]').forEach(b=>b.onclick=()=>subset(all.filter(a=>fieldState(a,name)===b.dataset.state),name+' · '+b.dataset.state));
+  el('fieldTrace').querySelectorAll('[data-alias]').forEach(b=>b.onclick=()=>{
+    el('schemaSearch').value='Q'+b.dataset.alias;el('branch').value='';drawSchema();openSection('schema');el('questions').scrollIntoView({block:'center'});
+  });
+  if(traced.length)el('traceThis').onclick=()=>{el('traceField').value=name;fillTraces();openSection('evidence');el('traceField').scrollIntoView({block:'center'})};
+}
+function drawFields(){
+  const s=el('fieldSearch').value.toLowerCase().trim();
+  const rows=fieldSummary.filter(f=>[f.name,...f.aliases].some(name=>name.toLowerCase().includes(s)));
+  el('fields').innerHTML=rows.length?table(['Field','Alternate names','Supplied','Blank','Absent','Unknown','Traced','Top assigned failure when supplied'],
+    rows.map(f=>['<button class="rowlink" data-name="'+esc(f.name)+'">'+esc(f.name)+'</button>',esc(f.aliases.join(' · ')||'—'),...[f.supplied,f.blank,f.absent,f.unknown,f.matches].map(amount),esc(f.top)]),[2,3,4,5,6]):'<p>No matching inputs.</p>';
+  el('fields').querySelectorAll('[data-name]').forEach(b=>b.onclick=()=>{fieldView(b.dataset.name);el('fieldTrace').scrollIntoView({block:'center'})});
+}
+el('fieldSearch').oninput=drawFields;
+drawFields();
+const traced=all.flatMap(a=>(a.traces||[]).map(t=>({a,t}))).sort((x,y)=>Number(!!y.t.priority)-Number(!!x.t.priority));
+const traceNames=[...new Set(traced.map(r=>r.t.field))];
+if(fieldSummary.length)fieldView(traceNames[0]||fieldSummary[0].name);
+else el('fieldTrace').hidden=true;
+listOpts(el('traceField'),traceNames.map(name=>[name,name+' ('+traced.filter(r=>r.t.field===name).length+')']));
+write('traceNote',d.traceNote||'No field could be verified against a specific exchange.');
+let traceRows=[];
+function displayTrace(){
+ const row=traceRows[+el('traceCase').value];
+ if(!row){el('traceDetail').innerHTML='<p>No linked exchange for this selection.</p>';return}
+ const {a,t}=row;
+ const steps=[['Input',t.field+' · '+fieldState(a,t.field)],['Script',t.schema||a.exchange?.schema],['Bot turn',t.bot],['Payer reply',t.reply]];
+ el('traceDetail').innerHTML='<ol class="turnWalk">'+steps.map(([title,body])=>'<li><h3>'+title+'</h3>'+esc(body||'Unknown')+'</li>').join('')+'</ol><p><b>'+esc(grade(a))+'</b> · '+esc(t.text)+'</p>'+caseLink(a,'trace');
+ wireCase(a,'trace');
+}
+function fillTraces(){
+ traceRows=traced.filter(r=>r.t.field===el('traceField').value);
+ listOpts(el('traceCase'),traceRows.map(({a,t},i)=>[String(i),(i+1)+' · '+(a.day||'Date unavailable')+' · Attempt '+a.att+' · '+grade(a)]));
+ displayTrace();
+}
+el('traceCase').onchange=displayTrace;el('traceField').onchange=fillTraces;fillTraces();
+const compareBase=all.filter(a=>a.comparable&&Array.isArray(a.flags));
+write('relNote',d.relNote||'No comparison is available.');
+write('matchMethod',d.matchMethod);
+const comparisons=(d.comparisons||[]).map(test=>{
+ const groups=[true,false].map(want=>{
+   const group=compareBase.filter(a=>hasFlag(a,test.flag)===want);
+   const matches=group.filter(a=>a.signals?.includes(test.signal)).sort((x,y)=>Number(detailsByKey.has(key(y)))-Number(detailsByKey.has(key(x))));
+   return {n:group.length,matches};
+ });
+ return {...test,groups};
+});
+let selectedComparison=0,picks=[];
+function paintComparison(){
+ const a=picks[+el('comparePick').value];
+ if(!a){el('compareDetail').innerHTML='<p>No matching attempts in this group.</p>';return}
+ const review=detailsByKey.get(key(a));
+ el('compareDetail').innerHTML='<p class="small">'+esc(a.day||d.week)+' · '+esc(a.call)+' · Attempt '+a.att+'</p>'+
+  exchangeSummary(a)+(review?'<p>'+esc(review.finding)+'</p>':'')+evidenceFor(a)+caseLink(a,'rel');
+ wireCase(a,'rel');
+}
+function compare(index){
+ selectedComparison=index;
+ const test=comparisons[index];
+ if(!test){el('comparison').hidden=true;return}
+ el('bars').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.bar===index)));
+ const group=test.groups[el('compareGroup').value==='without'?1:0];
+ picks=group.matches;
+ el('compareHeading').innerHTML='<h3>'+esc(test.label)+'</h3><p>'+esc(test.note)+'</p><p class="small">'+amount(picks.length)+' matching attempts out of '+amount(group.n)+' in this group.</p>';
+ listOpts(el('comparePick'),picks.map((a,i)=>[String(i),(i+1)+' · '+(detailsByKey.get(key(a))?.title||a.call)+' · Attempt '+a.att]));
+ paintComparison();
+}
+el('bars').innerHTML=comparisons.map((t,i)=>'<button data-bar="'+i+'"><div><b>'+esc(t.label)+'</b><small>'+esc(t.flag)+'</small></div>'+t.groups.map(({n,matches},k)=>'<span>'+(k?'Without flag':'With flag')+'<i><i style="width:'+(n?100*matches.length/n:0)+'%"></i></i><b>'+pct(matches.length,n)+'</b> · '+amount(matches.length)+' / '+amount(n)+'</span>').join('')+'</button>').join('');
+el('bars').querySelectorAll('button').forEach(b=>b.onclick=()=>{el('compareGroup').value='with';compare(+b.dataset.bar)});
+el('compareGroup').onchange=()=>compare(selectedComparison);
+el('comparePick').onchange=paintComparison;compare(0);
+el('observed').innerHTML=d.observations.map((o,i)=>'<article class="panel"><h3>'+esc(o.field)+'</h3><p>'+esc(o.finding)+'</p><button data-observed="'+i+'">View reviewed attempt</button></article>').join('');
+el('observed').querySelectorAll('button').forEach(b=>b.onclick=()=>viewAttempt(byKey.get(key(d.observations[+b.dataset.observed]))));
+
+// A path is a simulation over the saved reference. Branches depend on answers, never on a failure grade.
+const childRows=q=>qs.filter(x=>x.parent===q.alias);
+const qNote=q=>[q.type||'Type unavailable',q.required===true?'Required':q.required===false?'Optional':'Requirement unknown',q.condition].filter(Boolean).join(' · ');
+const schemaJson=JSON.stringify({scriptId:d.scriptId,scope:ref.scope,notes:d.schemaCounts,questions:qs},null,2);
+write('schemaJson',schemaJson);write('walkScope',ref.scope+' Choose answers to simulate the script. Changing an answer clears its dependent questions. No answers are saved.');
+el('saveSchema').onclick=()=>saveFile('question-schema.json',schemaJson);
+el('copySchema').onclick=async()=>{
+ try{await navigator.clipboard.writeText(schemaJson);write('copied','Copied')}
+ catch{write('copied','Clipboard unavailable. Select the text below or use Download JSON.')}
+};
+const linksFor=q=>Object.entries(ref.links||{}).filter(([,ids])=>ids.includes(q.alias)).map(([field])=>'<button data-input="'+esc(field)+'">'+esc(field)+'</button>').join('')+reviews.map((a,i)=>a.aliases?.includes(q.alias)?'<button data-jump="'+i+'">'+esc(a.title)+'</button>':'').join('');
+function wireReviews(id){
+  el(id).querySelectorAll('[data-input]').forEach(b=>b.onclick=()=>{
+    el('fieldSearch').value='';drawFields();fieldView(b.dataset.input);openSection('inputs');el('fieldTrace').scrollIntoView({block:'center'});
+  });
+  el(id).querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>viewDetails(reviews[+b.dataset.jump]))}
+const branches=[...new Set(qs.map(q=>q.branch).filter(Boolean))];
+listOpts(el('branch'),[['','All branches'],...branches.map(b=>[b,b])]);
+el('schemaFocus').innerHTML=(d.schemaNotes||[]).map(s=>'<article><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p>'+
+  (s.alias?'<button data-focus="'+esc(s.alias)+'">Find Q'+esc(s.alias)+'</button>':'')+
+  (s.review!=null?'<button data-jump="'+s.review+'">Review the turns</button>':'')+'</article>').join('');
+wireReviews('schemaFocus');
+el('schemaFocus').querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{
+ el('schemaSearch').value='Q'+b.dataset.focus;el('branch').value='';drawSchema();el('questions').scrollIntoView({block:'center'});
+});
+function drawSchema(){
+ const term=el('schemaSearch').value.trim().toLowerCase(),branch=el('branch').value;
+ const matches=qs.filter(q=>(!branch||q.branch===branch)&&(!term||(term.match(/^q[0-9.]+$/)?'q'+q.alias===term:[q.text,q.condition,q.branch,q.type,q.alias,q.guidance,q.alternateGuidance,...(q.options||[])].join(' ').toLowerCase().includes(term))));
+ const selected=new Set(matches.map(q=>q.alias));
+ function tree(q,depth){
+   const inner=childRows(q).map(child=>tree(child,depth+1)).join('');
+   if(!inner&&!selected.has(q.alias))return '';
+   const title='<code>Q'+esc(q.alias)+'</code> '+esc(q.text);
+   const note='<small>'+esc(qNote(q))+'</small>';
+   const choices=q.options?.length?'<small>Answers · '+q.options.map(esc).join(' / ')+'</small>':'';
+   const links=linksFor(q)+(q.guidance?'<details><summary>Internal guidance</summary><p>'+esc(q.guidance)+'</p></details>':'')+(q.alternateGuidance?'<details><summary>Guidance in the other wording variant</summary><p>'+esc(q.alternateGuidance)+'</p></details>':'');
+   if(inner)return '<details '+(!depth||term||branch?'open':'')+'><summary>'+title+note+choices+'</summary>'+links+inner+'</details>';
+   return '<div class="qrow"><code>Q'+esc(q.alias)+'</code><div><b>'+esc(q.text)+'</b>'+note+choices+links+'</div></div>';
+ }
+ write('questionHeading',matches.length+' of '+qs.length+' questions'+(term||branch?' · Parent context included':''));
+ el('questions').innerHTML=qs.filter(q=>!q.parent).map(q=>tree(q,0)).join('')||'<p>No matching questions.</p>';
+ wireReviews('questions');
+}
+el('schemaSearch').oninput=el('branch').onchange=drawSchema;
+el('openAll').onclick=()=>el('questions').querySelectorAll('details').forEach(node=>node.open=true);
+el('collapse').onclick=()=>el('questions').querySelectorAll('details').forEach(node=>node.open=false);
 drawSchema();
+const answers=new Map();
+function setAnswer(alias,value){
+ const drop=parent=>qs.filter(q=>q.parent===parent).forEach(q=>{answers.delete(q.alias);drop(q.alias)});
+ drop(alias);
+ if(value)answers.set(alias,value);else answers.delete(alias);
+ drawPath();
+}
+function drawPath(){
+ const reachable=new Set(),visible=[];
+ function visit(q){
+  reachable.add(q.alias);visible.push(q);
+  for(const ch of childRows(q))if(!ch.when||answers.get(q.alias)===ch.when)visit(ch);
+ }
+ qs.filter(q=>!q.parent).forEach(visit);
+ const required=visible.filter(q=>q.required);
+ write('walkCount',visible.length+' visible questions · '+required.length+' required · '+visible.filter(q=>answers.has(q.alias)).length+' answered · '+required.filter(q=>!answers.has(q.alias)).length+' required answers remaining on this path');
+ el('walk').innerHTML=visible.map(q=>{
+  const choices=q.options?.length?q.options:q.type==='boolean'?['Yes','No']:[...new Set(childRows(q).map(r=>r.when).filter(Boolean))];
+  const opts=choices.length?choices:['Answer received'];
+  return '<div class="qrow '+(answers.has(q.alias)?'answered':'')+'"><code>Q'+esc(q.alias)+'</code><div><b>'+esc(q.text)+'</b><small>'+esc(qNote(q))+'</small>'+linksFor(q)+'</div><select aria-label="Answer to Q'+esc(q.alias)+'" data-q="'+esc(q.alias)+'"><option value="">Unanswered</option>'+opts.map(x=>'<option '+(answers.get(q.alias)===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></div>';
+ }).join('')||'<p>Question definition unavailable.</p>';
+ el('walk').querySelectorAll('[data-q]').forEach(select=>select.onchange=()=>{
+  const id=select.dataset.q;setAnswer(id,select.value);
+  Array.from(el('walk').querySelectorAll('[data-q]')).find(node=>node.dataset.q===id)?.focus({preventScroll:true});
+ });
+ wireReviews('walk');
+ return reachable;
+}
+el('walkReset').onclick=()=>{answers.clear();drawPath()};drawPath();
+
 const wins = d.improvements.reduce((n, z) => n + z.wins, 0), pools = d.improvements.reduce((n, z) => n + z.failed, 0), retryPools = d.improvements.reduce((n, z) => n + z.retry, 0);
 const gain = (n) => "+" + (100 * n / c.total).toFixed(2) + " pts";
-write("gainlead", "At the same weekly volume, " + Math.ceil(c.total / 10) + " additional bot completions would add at least 10 percentage points. The rows model how many attempts each change would need to recover.");
+write("gainlead", "At the same weekly volume, " + Math.ceil(c.total / 10) + " additional bot completions would add at least 10 percentage points. "+d.gainNote+"");
 el("gain").innerHTML = table(["Problem", "Change to test", "Failed attempts", "Failed retries", "Extra completions", "Rate gain"], d.improvements.map((z) => [esc(z.problem), esc(z.action), z.failed, z.retry, z.wins, gain(z.wins)]).concat([["<b>Total</b>", "Distinct candidate attempts", pools, retryPools, wins, gain(wins)]]), [2, 3, 4, 5]);
 write("gaintotal", "If " + wins + " of " + pools + " distinct candidate failures became completions, the weekly rate would rise from " + pct(c.passed, c.total) + " to " + pct(c.passed + wins, c.total) + " (" + gain(wins) + "). These are recovery assumptions. Actual gains require a measured pilot.");
+function showTurnStudy(studyIndex, target) {
+const turnStudy = studies[studyIndex];
+el('ordinalFilter').value='';
+el('turnFilter').value='';
+el('failureFilter').value='';
+el('turnWindow').value = String(studyIndex);
+write('period', d.week);
+write('turnInsight',turnStudy.insight);
+const ordinals = [...new Set(turnStudy.cases.map(item => item.att))].sort((a,b)=>a-b);
+listOpts(el('ordinalFilter'), [['','All attempts'], ...(turnStudy.supplement?[]:[['retry','Failed retries after attempt 1']]), ...ordinals.map(n => [String(n), 'Attempt ' + n])]);
+const turnExamples = turnStudy.cases;
+const turnCanvas = el('turnCanvas');
+const columnNames = [turnStudy.column||'Input context', 'Bot turn', 'Payer or phone system', 'Recorded failure'];
+const flowColumns = columnNames.map((title, column) => {
+  const names = [...new Set(turnExamples.map(example => example.flow[column]))];
+  return {title, labels: Object.fromEntries(names.map(name => [name, name]))};
+});
+const flowColors = Object.fromEntries(Object.keys(flowColumns[2].labels).map((label, i) =>
+  [label, ['#466eaf','#ad653c','#228172','#9566a0','#487d92','#986577','#737b8d','#82764c'][i % 8]]));
+const flowWidth = 1450;
+const flowHeight = Math.max(510, 212 + 79 * Math.max(...flowColumns.map(c => Object.keys(c.labels).length)));
+const flowStageXs = [18,367,739,1110];
+const flowBar = 12;
+const flowRank = flowColumns.map(c => new Map(Object.keys(c.labels).map((label, position) => [label, position])));
+const turnScale = Math.min(2, window.devicePixelRatio || 1);
+turnCanvas.width = flowWidth * turnScale;
+turnCanvas.height = flowHeight * turnScale;
+const turnCtx = turnCanvas.getContext('2d');
+turnCtx.setTransform(turnScale, 0, 0, turnScale, 0, 0);
+let diagram, focusedRoute = null, currentExamples = [];
+// Keep hit testing and drawing in the same coordinate system.
+function pathName(keys){return keys.map((k,s)=>flowColumns[s].labels[k]).join(' → ')}
+function flowShare(count,total){return total ? (100*count/total).toFixed(1)+'%' : '—'}
+function flowValue(count,total){
+ return count.toLocaleString('en-US')+(count===1?' attempt':' attempts')+' · '+flowShare(count,total);
+}
+function flowGeometry(routes){
+ const total=routes.reduce((n,r)=>n+r.ids.length,0),top=71,space=flowHeight-top-24;
+ const layers=flowColumns.map((col,s)=>Object.keys(col.labels).map(key=>{
+   const local=routes.filter(r=>r.keys[s]===key);
+   return {key,s,label:col.labels[key],n:local.reduce((n,r)=>n+r.ids.length,0),routes:local,x:flowStageXs[s]};
+ }).filter(n=>n.n));
+ const minSlot=39,gap=33,bandGap=Math.min(5,220/Math.max(1,routes.length-1));
+ const nodeHeight=(n,unit)=>n.n*unit+(n.routes.length-1)*bandGap;
+ const used=(nodes,unit)=>nodes.reduce((a,n)=>a+Math.max(minSlot,nodeHeight(n,unit)),0)+Math.max(0,nodes.length-1)*gap;
+ let lo=0,hi=space/Math.max(total,1);
+ for(let i=0;i<28;i++){const mid=(lo+hi)/2;if(layers.every(nodes=>used(nodes,mid)<=space))lo=mid;else hi=mid;}
+ for(const nodes of layers){
+  let y=top+(space-used(nodes,lo))/2;
+  for(const n of nodes){const h=nodeHeight(n,lo),slot=Math.max(minSlot,h);n.y=y+(slot-h)/2;n.h=h;n.slotY=y;n.slotH=slot;
+   n.routes.sort((a,b)=>{for(const stage of [2,3,1,0]){const d=flowRank[stage].get(a.keys[stage])-flowRank[stage].get(b.keys[stage]);if(d)return d}return 0});
+   let offset=n.y;
+   for(const r of n.routes){r.h=r.ids.length*lo;r.ys[n.s]=offset;offset+=r.h+bandGap}
+   y+=slot+gap;
+  }
+ }
+ return {layers,routes:routes.slice().sort((a,b)=>b.ids.length-a.ids.length),total,unit:lo};
+}
+function flowIsSelected(r,sel){return !sel||sel.type==='path'&&r.id===sel.id||sel.type==='node'&&r.keys[sel.stage]===sel.key}
+function flowPaint(ctx,model,selection=null,hover=null){
+ ctx.save();ctx.fillStyle='#ffffff';ctx.fillRect(0,0,flowWidth,flowHeight);
+ ctx.font='bold 18px Arial, sans-serif';ctx.fillStyle='#1b2a4e';ctx.textBaseline='alphabetic';ctx.textAlign='left';
+ for(let s=0;s<4;s++)ctx.fillText(flowColumns[s].title,flowStageXs[s],24);
+ ctx.font='14px Arial, sans-serif';ctx.fillStyle='#4d5e73';
+ ctx.fillText('Share of '+model.total.toLocaleString('en-US')+' displayed attempts',flowStageXs[3],46);
+ ctx.strokeStyle='#d5dce6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(18,57.5);ctx.lineTo(flowWidth-18,57.5);ctx.stroke();
+ if(!model.total){ctx.fillStyle='#59677b';ctx.font='16px Arial';ctx.textAlign='center';ctx.fillText('No attempts match these filters.',flowWidth/2,flowHeight/2);ctx.restore();return}
+ const focus=hover||selection;
+ function paintRoute(r){
+  ctx.fillStyle=flowColors[r.keys[2]];
+  ctx.globalAlpha=focus ? (flowIsSelected(r,focus) ? 0.82 : 0.085) : 0.44;
+  for(let s=0;s<3;s++){
+   const x=flowStageXs[s]+flowBar,z=flowStageXs[s+1],m=(x+z)/2,a=r.ys[s],b=r.ys[s+1];
+   ctx.beginPath();ctx.moveTo(x,a);ctx.bezierCurveTo(m,a,m,b,z,b);ctx.lineTo(z,b+r.h);
+   ctx.bezierCurveTo(m,b+r.h,m,a+r.h,x,a+r.h);ctx.closePath();ctx.fill();
+  }
+ }
+ for(const r of model.routes)if(!focus||!flowIsSelected(r,focus))paintRoute(r);
+ if(focus)for(const r of model.routes)if(flowIsSelected(r,focus))paintRoute(r);
+ ctx.globalAlpha=1;
+ for(const nodes of model.layers)for(const n of nodes){
+  const active=!focus||n.routes.some(r=>flowIsSelected(r,focus));
+  ctx.fillStyle=!active?'#bec6d1':n.s===2?flowColors[n.key]:'#283f60';
+  ctx.fillRect(n.x,n.y,flowBar,n.h);
+  const cy=n.y+n.h/2,tx=n.x+flowBar+9;
+  ctx.textAlign='left';ctx.textBaseline='middle';
+  if(n.s===3){
+   ctx.font='bold 16px Arial, sans-serif';ctx.fillStyle=active?'#152c49':'#718095';
+   ctx.fillText(n.label,tx,cy-11);
+   const labelWidth=ctx.measureText(n.label).width;
+   ctx.font='16px Arial, sans-serif';ctx.fillStyle=active?'#374c64':'#718095';
+   const value=flowValue(n.n,model.total);
+   ctx.fillText(value,tx,cy+11);
+   n.labelBox=[tx-4,cy-22,Math.max(labelWidth,ctx.measureText(value).width)+8,44];
+   continue;
+  }
+  ctx.font='bold 15px Arial, sans-serif';
+  const text=n.label+'  '+n.n.toLocaleString('en-US'),w=ctx.measureText(text).width;
+  ctx.fillStyle='rgba(255,255,255,.94)';ctx.fillRect(tx-4,cy-11,w+8,22);
+  ctx.fillStyle=active?'#152c49':'#718095';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(text,tx,cy+.4);
+  n.labelBox=[tx-4,cy-11,w+8,22];
+ }
+ ctx.restore();
+}
+function flowHit(model,x,y,selection){
+ for(const nodes of model.layers)for(const n of nodes){
+  const b=n.labelBox;
+  if((x>=n.x-1&&x<=n.x+flowBar+1&&y>=n.slotY&&y<=n.slotY+n.slotH)||(b&&x>=b[0]&&x<=b[0]+b[2]&&y>=b[1]&&y<=b[1]+b[3]))return {type:'node',stage:n.s,key:n.key};
+ }
+ const stage=flowStageXs.findIndex((v,i)=>i<3&&x>v+flowBar&&x<flowStageXs[i+1]);
+ if(stage<0)return null;
+ const frac=(x-flowStageXs[stage]-flowBar)/(flowStageXs[stage+1]-flowStageXs[stage]-flowBar);
+ let a=0,b=1;
+ for(let i=0;i<18;i++){const t=(a+b)/2;const xx=1.5*t-1.5*t*t+t*t*t;if(xx<frac)a=t;else b=t}
+ const t=(a+b)/2,k=t*t*(3-2*t);
+ const hit=r=>{const start=r.ys[stage]*(1-k)+r.ys[stage+1]*k;return y>=start&&y<=start+r.h};
+ const front=model.routes.slice().reverse();
+ const r=(selection&&front.find(r=>flowIsSelected(r,selection)&&hit(r)))||front.find(hit);
+ return r?{type:'path',id:r.id}:null;
+}
+
+
+function filterOptions(column, label) {
+  const totals = new Map();
+  for (const example of turnExamples) {
+    const name = example.flow[column];
+    totals.set(name, (totals.get(name) || 0) + 1);
+  }
+  return [['', label], ...Array.from(totals, ([name, n]) => [name, name + ' (' + n + ')'])];
+}
+listOpts(el('inputFilter'), filterOptions(0, 'All inputs'));
+listOpts(el('turnFilter'), filterOptions(1, 'All bot turns'));
+listOpts(el('failureFilter'), filterOptions(3, 'All recorded failures'));
+write('turnScope', turnStudy.intro);
+write('turnMethod', turnStudy.method);
+
+function paintTurnChart(hover = null) {
+  flowPaint(turnCtx, diagram, focusedRoute, hover);
+  const selection = hover || focusedRoute;
+  if (!selection) {
+    write('turnCaption', 'Choose a band or a label to see its calls below. Band width shows the number of attempts.');
+    return;
+  }
+  const routes = diagram.routes.filter(route => flowIsSelected(route, selection));
+  const count = routes.reduce((total, route) => total + route.ids.length, 0);
+  const caption = selection.type === 'node' ? selection.key : pathName(routes[0].keys);
+  write('turnCaption', flowValue(count, diagram.total) + ' · ' + caption);
+}
+
+function inspectExchange() {
+  const index = Number(el('turnCase').value || 0);
+  const example = currentExamples[index];
+  if (!example) {
+    el('turnDetail').innerHTML = '<p class="empty">No attempt matches these filters. Try another bot turn or clear the filters.</p>';
+    return;
+  }
+  if (!turnStudy.transcript) return showRollupExample(example,turnStudy.fieldStudy);
+  const {turns, pair} = example;
+  const bot = turns[pair[0]], payer = turns[pair[1]];
+  const step = (name, label, body) => '<li><h3>' + esc(name) + '</h3><span class="small">' +
+    esc(label) + '</span><p>' + esc(body) + '</p></li>';
+  const timeline = turns.map((turn, position) => {
+    const mark = position === pair[0] ? 'bot' : position === pair[1] ? 'payer' : turn.key ? 'keyturn' : '';
+    return '<li class="' + mark + '"><div><b>' + esc(turn.speaker) + '</b><small>' + esc(turn.position) +
+      '</small></div><span>' + esc(turn.text) + '</span></li>';
+  }).join('');
+  const details = [
+    '<div class="caseTitle"><h3>' + esc(example.title) + '</h3>' + qmLink(example) + '</div>',
+    '<p class="small">' + esc(example.day) + ' UTC · Attempt ' + example.att + ' · Call <code>' +
+      esc(example.call) + '</code></p>',
+    '<ol class="turnWalk">',
+    step('Inputs and schema', example.inputLabel, example.schema),
+    step('Bot turn', bot.position, bot.text),
+    step(payer.speaker + ' reply', payer.position, payer.text),
+    step('Recorded failure', example.flow[3], example.record),
+    '</ol>',
+    '<div class="analysis"><p><b>What happened</b> ' + esc(example.finding) + '</p><p><b>What to check</b> ' +
+      esc(example.test) + '</p>' + (example.openCount ? '<p class="small">The last recorded check showed ' + esc(example.openCount) + ' open questions without naming them. The reason for the grade is unresolved.</p>' : '') + '</div>',
+    '<div class="caseTitle replay"><h3 class="turnLabel">Turns in order</h3><div class="tools">' +
+      '<button id="turnStart">Start</button><button id="turnExchange">Highlighted exchange</button><button id="turnLast">Last turn</button></div></div><p class="small">' + esc(example.note) + '</p>',
+    '<ol class="timeline">' + timeline + '</ol>',
+    '<details><summary>Inputs and script evidence for this attempt</summary><p>' + esc(example.inputs) +
+      '</p><p>' + esc(example.question) + '</p></details>'
+  ];
+  if(!turnStudy.supplement)details.push(evidenceFor(byKey.get(key(example)))+'<div class="tools"><button id="inLedger">Show this call in failed attempts</button></div>');
+  if (turnStudy.fieldNames) {
+    details.push('<details><summary>All '+turnStudy.fieldNames.length+' populated fields in the post-call review</summary><p class="small">Field names only.</p><div class="inputGrid">' +
+      turnStudy.fieldNames.map(name => '<code>' + esc(name) + '</code>').join('') + '</div></details>');
+  }
+  if (example.related) {
+    details.push('<div class="panel evidence"><h3>Same call, other attempt</h3><p>' + esc(example.related) + '</p></div>');
+    details.push('<button type="button" id="branchLink">See the reference ' + esc(example.branch) + ' branch</button>');
+  }
+  const partner = turnExamples.find(item => item.call === example.call && item.att !== example.att);
+  if (partner) details.push('<button type="button" id="compareTurn">View attempt ' + partner.att + ' on this call</button>');
+  el('turnDetail').innerHTML = details.join('');
+  if (example.related) el('branchLink').onclick = () => {
+    el('branch').value = example.branch;
+    el('schemaSearch').value = '';
+    drawSchema();
+    openSection('schema');
+    el('questionHeading').scrollIntoView({block:'start'});
+  };
+  if(!turnStudy.supplement) el('inLedger').onclick = () => viewAttempt(byKey.get(key(example)));
+  const timelineBox = el('turnDetail').querySelector('.timeline');
+  const goToLine = line => { timelineBox.scrollTop = timelineBox.children[line].offsetTop - timelineBox.children[0].offsetTop; };
+  el('turnStart').onclick = () => goToLine(0);
+  el('turnExchange').onclick = () => goToLine(pair[0]);
+  el('turnLast').onclick = () => goToLine(turns.length - 1);
+  if (partner) el('compareTurn').onclick = () => {
+    resetTurnFilters();
+    el('turnCase').value = String(currentExamples.indexOf(partner));
+    inspectExchange();
+  };
+}
+
+function setTurnFocus(selection) {
+  focusedRoute = selection;
+  const selected = diagram.routes.filter(route => flowIsSelected(route, selection));
+  currentExamples = selected.flatMap(route => route.ids.map(i => turnExamples[i]));
+  if (!turnStudy.transcript) currentExamples.sort((a,b) => Number(!!b.primaryTrace?.priority)-Number(!!a.primaryTrace?.priority)||Number(detailsByKey.has(key(b))) - Number(detailsByKey.has(key(a))));
+  const menu = [['all', 'All displayed paths']];
+  if (selection?.type === 'node') menu.push(['node', columnNames[selection.stage] + ' · ' + selection.key]);
+  for (const route of diagram.routes) menu.push([route.id, route.ids.length + ' · ' + pathName(route.keys)]);
+  listOpts(el('turnPath'), menu);
+  el('turnPath').value = selection?.type === 'path' ? selection.id : selection ? 'node' : 'all';
+  listOpts(el('turnCase'), currentExamples.map((a, idx) =>
+    [String(idx), (idx + 1) + ' / ' + currentExamples.length + ' · ' + (a.title || ((a.day||'') + ' · ' + a.call)) + ' · attempt ' + a.att]));
+  el('turnCase').disabled = !currentExamples.length;
+  el('openTurnGroup').disabled = !currentExamples.length;
+  el('openTurnGroup').textContent = 'Inspect ' + amount(currentExamples.length) + ' in the attempt list';
+  el('openTurnGroup').onclick = () => {
+    clearControls();
+    allowed = new Set(currentExamples.map(key));
+    reasonForSubset = 'Selected transcript paths';
+    openSection('failures');
+  };
+  el('openTurnGroup').hidden=!!turnStudy.supplement;
+  el('flagTable').parentElement.hidden=!!turnStudy.supplement;
+  if(!turnStudy.supplement)showFlags(currentExamples.map(a=>byKey.get(key(a))));
+  paintTurnChart();
+  inspectExchange();
+}
+
+function rebuildTurns() {
+  const turn = el('turnFilter').value, failure = el('failureFilter').value, ordinal = el('ordinalFilter').value;
+  const groups = new Map();
+  turnExamples.forEach((example, index) => {
+    const keys = example.flow;
+    if (el('inputFilter').value && keys[0]!==el('inputFilter').value) return;
+    if (turn && keys[1] !== turn || failure && keys[3] !== failure) return;
+    if (ordinal === 'retry' ? !byKey.get(key(example))?.retry : ordinal && String(example.att) !== ordinal) return;
+    const id = JSON.stringify(keys);
+    if (!groups.has(id)) groups.set(id, {id, keys, ids:[], ys:[]});
+    groups.get(id).ids.push(index);
+  });
+  diagram = flowGeometry([...groups.values()]);
+  const ncalls = new Set(diagram.routes.flatMap(route => route.ids.map(i => turnExamples[i].call))).size;
+  write('turnCount', amount(diagram.total) + ' of ' + amount(turnExamples.length) + ' attempts · ' + amount(ncalls) +
+    ' distinct calls · Counts and percentages apply to this selection.');
+  el('turnTable').innerHTML = table([...columnNames, 'Attempts', 'Share'],
+    diagram.routes.map(route => [...route.keys.map(esc), route.ids.length, flowShare(route.ids.length, diagram.total)]), [4,5]);
+  setTurnFocus(null);
+}
+function resetTurnFilters() {
+  for (const id of ['inputFilter','turnFilter', 'failureFilter', 'ordinalFilter']) el(id).value = '';
+  rebuildTurns();
+}
+for (const id of ['inputFilter','turnFilter', 'failureFilter', 'ordinalFilter']) el(id).onchange = rebuildTurns;
+el('clearTurns').onclick = resetTurnFilters;
+el('turnCase').onchange = inspectExchange;
+el('turnPath').onchange = () => {
+  const id = el('turnPath').value;
+  setTurnFocus(id === 'all' ? null : id === 'node' ? focusedRoute : {type:'path', id});
+};
+function turnAtPointer(event) {
+  const box = turnCanvas.getBoundingClientRect();
+  return flowHit(diagram, (event.clientX - box.left) * flowWidth / box.width,
+    (event.clientY - box.top) * flowHeight / box.height, focusedRoute);
+}
+turnCanvas.onpointermove = event => {
+  const hover = turnAtPointer(event);
+  turnCanvas.style.cursor = hover ? 'pointer' : 'default';
+  paintTurnChart(hover);
+};
+turnCanvas.onpointerleave = () => paintTurnChart();
+turnCanvas.onclick = event => setTurnFocus(turnAtPointer(event));
+rebuildTurns();
+if (target) {
+  const matching = currentExamples.findIndex(row => key(row) === key(target));
+  if (matching >= 0) {
+    el('turnCase').value = String(matching);
+    inspectExchange();
+  }
+}
+return {get diagram(){return diagram}, turnExamples, getExamples:()=>currentExamples, setTurnFocus, rebuildTurns, resetTurnFilters, inspectExchange, flowHeight, turnAtPointer};
+}
+let viewer = showTurnStudy(d.traceScope && studies.at(-1).cases.length ? studies.length-1 : d.dialogues.length ? 0 : studies[1].cases.length ? 1 : 2);
+el('turnWindow').onchange = () => { viewer = showTurnStudy(Number(el('turnWindow').value)); };
+
 rebuild();
 showSection();
 </script></body></html>

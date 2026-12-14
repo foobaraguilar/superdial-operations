@@ -1,0 +1,688 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@@TITLE@@</title>
+<style>
+@@BASE_CSS@@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #edf1f7;
+  color: #20344a;
+}
+.bot-report {
+  max-width: 1330px;
+  min-height: 100vh;
+  padding: clamp(18px, 3.4vw, 48px);
+  font:
+    15px/1.5 Arial,
+    Helvetica,
+    sans-serif;
+}
+.bot-report h1 {
+  font-size: clamp(28px, 3.2vw, 46px);
+  letter-spacing: -.038em;
+}
+.bot-report h2 {
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -.023em;
+  margin: 0 0 8px;
+}
+.bot-report h3 {
+  color: #203555;
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+.period {
+  color: #52637a;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 24px 0 18px;
+  background: #f2f5f9;
+  border: 1px solid #d6dee8;
+  border-radius: 8px;
+}
+.stat {
+  padding: 13px 16px;
+  border-right: 1px solid #d6dee8;
+}
+.stat:last-child {
+  border: 0;
+}
+.stat strong,
+.stat span {
+  display: block;
+}
+.stat strong {
+  font-size: clamp(24px, 2.4vw, 35px);
+  color: #1a3051;
+  line-height: 1.25;
+}
+.stat span {
+  color: #44566c;
+  font-size: 13px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  border-bottom: 1px solid #cfdae6;
+  margin-bottom: 23px;
+}
+.tabs a {
+  color: #475b73;
+  text-decoration: none;
+  font-weight: 650;
+  padding: 8px 0;
+  border-bottom: 3px solid transparent;
+}
+.tabs a[aria-current] {
+  color: #173e68;
+  border-color: #267893;
+}
+.tools {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.tools label {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #344c62;
+}
+select,
+input,
+button,
+.action {
+  font: inherit;
+  color: #24394e;
+  background: white;
+  border: 1px solid #bccad8;
+  border-radius: 5px;
+  padding: 7px 10px;
+}
+button,
+.action {
+  cursor: pointer;
+}
+button:hover,
+.action:hover {
+  background: #eef4f7;
+}
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+a {
+  color: #175a7c;
+}
+.chartbox,
+.panel {
+  border: 1px solid #d5dfea;
+  border-radius: 8px;
+  background: white;
+}
+.chartbox {
+  padding: 12px 14px 7px;
+  overflow-x: auto;
+}
+.chartbox svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+}
+.chartbox .ribbon {
+  cursor: pointer;
+  transition: opacity .12s;
+}
+.chartbox .ribbon:hover,
+.chartbox .ribbon:focus {
+  opacity: .85;
+}
+.chartbox .node {
+  cursor: pointer;
+}
+.chartbox svg.picked .ribbon {
+  opacity: .15;
+}
+.chartbox svg.picked .ribbon.active {
+  opacity: .87;
+}
+.chartbox .node.active rect {
+  stroke: #17344c;
+  stroke-width: 2;
+}
+.chartbox .node:focus rect {
+  stroke: #132945;
+  stroke-width: 2;
+}
+.caption,
+.small {
+  color: #53657a;
+  font-size: 13px;
+}
+.panel {
+  padding: 17px 18px;
+  margin: 14px 0;
+}
+.panel p:last-child {
+  margin: 0;
+}
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-left: 4px solid #288985;
+  background: #f4f9f8;
+}
+.bot-report section[hidden],
+[hidden] {
+  display: none !important;
+}
+.table-wrap {
+  border: 1px solid #d7dfe9;
+  border-radius: 7px;
+}
+.bot-report th {
+  font-size: 13px;
+}
+.bot-report tbody tr td,
+.bot-report tbody tr th {
+  border-top: 1px solid #e7ebef;
+}
+.bot-report .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bot-report td {
+  font-size: 14px;
+}
+.rowlink {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-decoration: underline;
+  color: #175a7c;
+}
+.callid,
+code {
+  overflow-wrap: anywhere;
+  font: .91em ui-monospace, monospace;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.pager,
+.sourcebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.sourcebar {
+  border-top: 1px solid #d6e0e9;
+  padding-top: 15px;
+  margin-top: 30px;
+  color: #4d6176;
+  font-size: 13px;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.two > .panel {
+  margin: 4px 0;
+}
+.line {
+  border-left: 3px solid #cfdae2;
+  padding: 1px 0 2px 14px;
+  margin: 12px 0;
+}
+.line b {
+  display: block;
+  color: #254363;
+}
+.scroll {
+  max-height: 550px;
+  overflow: auto;
+}
+.bot-report details > summary {
+  color: #274761;
+  cursor: pointer;
+  font-weight: bold;
+}
+.call-detail {
+  scroll-margin: 12px;
+}
+.bot-report hr {
+  border: 0;
+  border-top: 1px solid #d7dfe8;
+  margin: 19px 0;
+}
+.bot-report a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #22829c;
+  outline-offset: 2px;
+}
+.lead {
+  max-width: 93ch;
+  color: #425369;
+}
+.empty {
+  padding: 22px;
+  color: #4d6076;
+}
+.bot-report .table-note {
+  margin: 12px 0;
+}
+.bot-report ol {
+  padding-left: 22px;
+}
+.bot-report .lookup {
+  display: block;
+  margin-top: 8px;
+}
+.bot-report .evidence {
+  background: #f5f8fb;
+}
+.tag {
+  font-size: 12px;
+  color: #566779;
+}
+.subhead {
+  margin-top: 20px !important;
+}
+@media (max-width: 700px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat {
+    border: 0;
+  }
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .bot-report {
+    padding: 17px;
+  }
+  .tabs {
+    gap: 4px 14px;
+  }
+  .tools > * {
+    max-width: 100%;
+  }
+  .chartbox {
+    padding: 6px;
+  }
+  .callid {
+    word-break: break-all;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  .bot-report {
+    padding: 0;
+  }
+  .tabs,
+  .tools,
+  .pager,
+  .rowlink,
+  .action {
+    display: none;
+  }
+  .chartbox {
+    overflow: visible;
+  }
+  .chartbox svg {
+    min-width: 0;
+  }
+  .panel,
+  .stats {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+<main class="bot-report">
+<header>
+<div class="period" id="period"></div>
+<h1 id="title"></h1>
+<p class="scope" id="subtitle"></p>
+<div class="stats" id="stats"></div>
+</header>
+<nav class="tabs" aria-label="Report sections"><a href="#sankey">Failure Sankey</a><a href="#attempts">Failed attempts</a><a href="#evidence">Evidence</a><a href="#schema">Inputs &amp; schema</a><a href="#fixes">Changes to test</a>
+</nav>
+<section id="sankey">
+<h2>Where failed attempts ended</h2>
+<p class="lead" id="flowintro"></p>
+<div class="tools">
+<label>Flow<select id="mode"></select></label>
+<label id="cohortlabel">Attempts<select id="cohort"><option value="all">All failed attempts</option><option value="retry">Failed second attempts after a failed first</option></select></label></div>
+<div id="chart" class="chartbox"></div>
+<div id="selection" class="panel summary" aria-live="polite"></div>
+<p class="small" id="flowfoot"></p>
+<details><summary>Show counts as a table</summary>
+<div id="flowtable" class="table-wrap"></div></details>
+</section>
+<section hidden id="attempts">
+<h2>Failed attempt explorer</h2>
+<p class="lead">Search a call, select a failure reason or open a path from the diagram. Select an attempt to inspect its evidence.</p>
+<div class="tools">
+<label>Call ID<input id="search" type="search" placeholder="Search by call ID"></label>
+<label>Assigned failure<select id="reason"></select></label>
+<label>Attempts<select id="attemptScope"><option value="all">All failures</option><option value="retry">Failed second attempts after a failed first</option></select></label><button id="reset">Clear filters</button></div>
+<div id="subset" class="small"></div>
+<div id="attemptlist" class="table-wrap"></div>
+<div class="pager"><button id="prev">Previous</button><span id="pageno"></span><button id="next">Next</button></div>
+<div id="detail" class="panel call-detail" hidden tabindex="-1"></div>
+</section>
+<section hidden id="evidence">
+<h2>What the records support</h2>
+<p class="lead" id="coverage"></p>
+<div id="findings" class="two"></div>
+<h3 class="subhead">Examples from individual attempts</h3>
+<div id="examples"></div>
+</section>
+<section hidden id="schema">
+<h2>Call inputs and conversation schema</h2>
+<p class="lead" id="refscope"></p>
+<div id="schemaCounts" class="panel evidence"></div>
+<div class="tools">
+<label>Find a field or question<input type="search" id="schemaSearch" placeholder="Search names and branches"></label></div>
+<h3 id="fieldHeading">Input fields</h3>
+<div id="fields" class="table-wrap scroll"></div>
+<h3 class="subhead" id="questionHeading">Questions and branches</h3>
+<div class="tools">
+<label>Status branch<select id="branch"></select></label></div>
+<div id="questions" class="table-wrap scroll"></div>
+</section>
+<section hidden id="fixes">
+<h2>Changes to test</h2>
+<p class="lead" id="gainlead"></p>
+<div id="gain" class="table-wrap"></div>
+<div id="gaintotal" class="panel evidence"></div>
+</section>
+<footer class="sourcebar" id="sources">
+</footer></main>
+<script type="application/json" id="report-data">@@DATA@@</script><script>
+"use strict";
+const d = JSON.parse(document.getElementById("report-data").textContent), c = d.counts, all = d.cases;
+const el = (id) => document.getElementById(id);
+const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+const pct = (n, base) => base ? (100 * n / base).toFixed(1) + "%" : "—";
+const amount = (n) => Number(n).toLocaleString("en-US");
+const key = (a) => JSON.stringify([a.call, a.att]);
+const byKey = new Map(all.map((a) => [key(a), a]));
+const retries = all.filter((a) => a.retry), matched = all.filter((a) => Array.isArray(a.flow)), grade = (a) => d.grades[a.grade];
+const measure = (n) => n === null || n === void 0 ? "Unknown" : String(n);
+const listOpts = (node, items) => node.replaceChildren(...items.map(([value, label]) => new Option(label, value)));
+const write = (id, x) => el(id).textContent = x;
+const table = (headers, rows, numeric = []) => "<table><thead><tr>" + headers.map((v, i) => '<th scope="col" class="' + (numeric.includes(i) ? "num" : "") + '">' + esc(v) + "</th>").join("") + "</tr></thead><tbody>" + rows.map((r) => "<tr>" + r.map((v, i) => '<td class="' + (numeric.includes(i) ? "num" : "") + '">' + v + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+const first = (a) => byKey.get(JSON.stringify([a.call, 1]));
+const pages = ["sankey", "attempts", "evidence", "schema", "fixes"];
+let visibleRows = [], page = 0, allowed = null, reasonForSubset = "", currentRows = [], pathData = [], chartStages = [], pick = null;
+const limit = 18;
+function showSection() {
+  const id = location.hash.slice(1);
+  const active = pages.includes(id) ? id : "sankey";
+  for (const p of pages) el(p).hidden = p !== active;
+  document.querySelectorAll(".tabs a").forEach((a) => a.hash === "#" + active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  if (active === "attempts") drawAttempts();
+}
+window.addEventListener("hashchange", showSection);
+function openSection(id) {
+  location.hash = id;
+  showSection();
+}
+write("period", d.week);
+write("title", d.title);
+write("subtitle", d.subtitle);
+el("stats").innerHTML = [[pct(c.passed, c.total), "Bot completion · " + amount(c.passed) + " of " + amount(c.total) + " attempts"], [amount(c.failed), "Failed attempts"], [amount(retries.length), "Failed again · " + amount(c.retried) + " second attempts"], [pct(retries.length, c.retried), "Failure rate on those retries"]].map(([n, s]) => '<div class="stat"><strong>' + esc(n) + "</strong><span>" + esc(s) + "</span></div>").join("");
+el("sources").innerHTML = "Sources " + d.sources.map((s) => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>").join(" · ");
+listOpts(el("mode"), [...matched.length ? [["spoken", "Inputs → bot turn → payer reply → failure"]] : [], ["activity", "Model activity → recorded failure"], ["repeat", "First failure → second failure"]]);
+listOpts(el("reason"), [["", "All failure reasons"], ...Object.entries(d.grades)]);
+const palette = ["#26827f", "#5773b6", "#c27c36", "#8c68a8", "#3c849d", "#b76166", "#778593", "#a38d43"];
+const color = (label) => {
+  let i = Object.values(d.grades).indexOf(label);
+  if (i < 0) i = [...label].reduce((n, k) => n + k.charCodeAt(0), 0) % palette.length;
+  return palette[i % palette.length];
+};
+function rebuild() {
+  const mode = el("mode").value, paired = mode === "repeat";
+  el("cohortlabel").hidden = paired;
+  currentRows = paired ? retries : el("cohort").value === "retry" ? retries : all;
+  if (mode === "spoken") currentRows = currentRows.filter((a) => a.flow);
+  chartStages = paired ? ["First failed attempt", "Second failed attempt"] : mode === "spoken" ? ["Input evidence", "Bot action", "Payer response", "Assigned failure"] : ["Model decisions in the attempt", "Assigned failure"];
+  pathData = currentRows.map((a) => ({ a, labels: paired ? [grade(first(a)), grade(a)] : mode === "spoken" ? a.flow : [a.bucket, grade(a)] }));
+  write("flowintro", paired ? "Both attempts failed on the same call during the reporting week. Select a band to see which calls changed failure reason or repeated it." : mode === "spoken" ? "Follow verified exchanges from delivered inputs to a recorded failure. Select a band to inspect the matching attempts." : "Follow each attempt from its number of model decisions to its recorded failure. Select a band to see the individual attempts.");
+  write("flowfoot", paired ? c.firstFailed + " first attempts failed. " + c.retried + " had a second attempt in the week. " + retries.length + " failed again, " + c.retryPassed + " completed and " + c.retryUngraded + " were ungraded. " + c.noRetry + " had no in-week second attempt." : mode === "spoken" ? "Only attempts with linked inputs, effective questions and a bot/payer exchange enter this view. All failures remain available in the explorer." : "A model decision can be speech, a keypad action, listening or waiting. The count measures activity across the attempt. Ribbon width represents the number of failed attempts.");
+  pick = null;
+  drawChart();
+  drawSelection();
+}
+function groupedEdges() {
+  const edges = [];
+  for (let j = 0; j < chartStages.length - 1; j++) {
+    const sums = /* @__PURE__ */ new Map();
+    for (const { labels } of pathData) {
+      const k = JSON.stringify([labels[j], labels[j + 1]]);
+      sums.set(k, 1 + (sums.get(k) || 0));
+    }
+    for (const [pair, n] of sums) {
+      const [a, b] = JSON.parse(pair);
+      edges.push({ j, a, b, n });
+    }
+  }
+  return edges;
+}
+function drawChart() {
+  const N = pathData.length, edges = groupedEdges();
+  if (!N) {
+    el("chart").innerHTML = '<p class="empty">No attempts match this flow.</p>';
+    el("flowtable").innerHTML = "";
+    return;
+  }
+  const cols = chartStages.map((_, j) => {
+    const m = /* @__PURE__ */ new Map();
+    for (const { labels: labels2 } of pathData) m.set(labels2[j], (m.get(labels2[j]) || 0) + 1);
+    const list = Array.from(m, ([name, n]) => ({ name, n }));
+    if (el("mode").value === "activity" && j === 0) list.sort((a, b) => d.buckets.indexOf(a.name) - d.buckets.indexOf(b.name));
+    else list.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+    return list;
+  });
+  const W = chartStages.length === 2 ? 1e3 : 1520, left = chartStages.length === 2 ? 248 : 205, right = chartStages.length === 2 ? 700 : 1240, bar = 12, top = 34, pad = 27;
+  const largest = Math.max(...cols.map((col) => col.length)), usable = 210, h = usable + pad * (largest - 1), H = top + h + 24, scale = usable / N;
+  const x = (j) => left + (right - left) * j / (cols.length - 1);
+  for (const col of cols) {
+    let y = top + (largest - col.length) * pad / 2;
+    for (const n of col) {
+      n.y = y;
+      n.size = n.n * scale;
+      n.out = y;
+      n.in = y;
+      y += n.size + pad;
+    }
+  }
+  const ordered = edges.sort((a, b) => a.j - b.j || cols[a.j].findIndex((n) => n.name === a.a) - cols[b.j].findIndex((n) => n.name === b.a) || cols[a.j + 1].findIndex((n) => n.name === a.b) - cols[b.j + 1].findIndex((n) => n.name === b.b));
+  let paths = "", labels = "";
+  for (const [i, e] of ordered.entries()) {
+    const s = cols[e.j].find((z) => z.name === e.a), t = cols[e.j + 1].find((z) => z.name === e.b);
+    const length = e.n * scale, x0 = x(e.j) + bar, x1 = x(e.j + 1), m = (x0 + x1) / 2, y0 = s.out, y1 = t.in;
+    const path = "M" + x0 + " " + y0 + " C" + m + " " + y0 + " " + m + " " + y1 + " " + x1 + " " + y1 + " v" + length + " C" + m + " " + (y1 + length) + " " + m + " " + (y0 + length) + " " + x0 + " " + (y0 + length) + " Z";
+    const title = e.a + " → " + e.b + " · " + e.n + " attempts";
+    paths += '<path class="ribbon" tabindex="0" role="button" data-edge="' + i + '" aria-label="' + esc(title) + '" d="' + path + '" fill="' + color(e.b) + '" opacity=".32"><title>' + esc(title) + "</title></path>";
+    s.out += length;
+    t.in += length;
+  }
+  for (const [j, col] of cols.entries()) {
+    const anchor = j === 0 ? "end" : "start", lx = j === 0 ? x(j) - 12 : x(j) + bar + 12;
+    labels += '<text x="' + lx + '" y="16" text-anchor="' + anchor + '" font-size="13" font-weight="700" fill="#52647a">' + esc(chartStages[j]) + "</text>";
+    for (const [i, n] of col.entries()) {
+      const cy = n.y + n.size / 2, full = n.name + " · " + n.n, cap = cols.length === 2 ? 29 : 23, display = el("mode").value === "activity" && j === 0 && n.name !== "Unknown" ? n.name + (n.name === "1" ? " decision" : " decisions") : n.name, short = (display.length > cap ? display.slice(0, cap - 1) + "…" : display) + " · " + n.n;
+      labels += '<g class="node" tabindex="0" role="button" data-col="' + j + '" data-idx="' + i + '" aria-label="' + esc(full) + '"><title>' + esc(full) + '</title><rect x="' + x(j) + '" y="' + n.y + '" width="' + bar + '" height="' + Math.max(0.9, n.size) + '" rx="2" fill="' + color(n.name) + '"/><text x="' + lx + '" y="' + (cy + 5) + '" text-anchor="' + anchor + '" fill="#203751" font-size="14" font-weight="650">' + esc(short) + "</text></g>";
+    }
+  }
+  el("chart").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" aria-label="Failure flow, ' + N + ' attempts" role="group">' + paths + labels + "</svg>";
+  const bind = (s, fn) => {
+    const activate = () => {
+      el("chart").querySelectorAll(".active").forEach((x2) => x2.classList.remove("active"));
+      el("chart").querySelector("svg").classList.add("picked");
+      s.classList.add("active");
+      if (s.hasAttribute("data-col")) {
+        const j = +s.dataset.col, name = cols[j][+s.dataset.idx].name;
+        for (const b of el("chart").querySelectorAll("[data-edge]")) {
+          const e = ordered[+b.dataset.edge];
+          if (e.j === j && e.a === name || e.j + 1 === j && e.b === name) b.classList.add("active");
+        }
+      }
+      fn();
+    };
+    s.onclick = activate;
+    s.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
+    };
+  };
+  for (const v of el("chart").querySelectorAll("[data-edge]")) bind(v, () => {
+    const e = ordered[+v.dataset.edge];
+    selectPath(e.a + " → " + e.b, (z) => z.labels[e.j] === e.a && z.labels[e.j + 1] === e.b);
+  });
+  for (const v of el("chart").querySelectorAll("[data-col]")) bind(v, () => {
+    const j = +v.dataset.col, n = cols[j][+v.dataset.idx];
+    selectPath(chartStages[j] + " · " + n.name, (z) => z.labels[j] === n.name);
+  });
+  el("flowtable").innerHTML = table(["From", "To", "Attempts", "Share of view"], ordered.map((e) => [esc(e.a), esc(e.b), e.n, pct(e.n, N)]), [2, 3]);
+}
+function selectPath(label, test) {
+  pick = { label, rows: pathData.filter(test).map((z) => z.a) };
+  drawSelection();
+}
+function drawSelection() {
+  const rows = pick ? pick.rows : currentRows;
+  const title = pick ? pick.label : "All paths in view";
+  el("selection").innerHTML = "<div><strong>" + esc(title) + "</strong><div>" + rows.length + " of " + currentRows.length + " failed attempts" + (currentRows.length ? " · " + pct(rows.length, currentRows.length) : "") + '</div></div><button id="openpath">Inspect ' + rows.length + " attempts</button>";
+  el("openpath").onclick = () => {
+    clearControls();
+    allowed = new Set(rows.map(key));
+    reasonForSubset = title;
+    openSection("attempts");
+  };
+}
+el("mode").onchange = el("cohort").onchange = rebuild;
+function clearControls() {
+  allowed = null;
+  reasonForSubset = "";
+  page = 0;
+  el("reason").value = "";
+  el("attemptScope").value = "all";
+  el("search").value = "";
+  el("detail").hidden = true;
+}
+function drawAttempts() {
+  const reason = el("reason").value, scope = el("attemptScope").value, term = el("search").value.trim().toLowerCase();
+  visibleRows = all.filter((a) => (!allowed || allowed.has(key(a))) && (!reason || a.grade === reason) && (scope !== "retry" || a.retry) && (!term || a.call.toLowerCase().includes(term)));
+  const totalPages = Math.max(1, Math.ceil(visibleRows.length / limit));
+  page = Math.min(page, totalPages - 1);
+  write("subset", (reasonForSubset ? reasonForSubset + " · " : "") + visibleRows.length + " matching attempts");
+  const rows = visibleRows.slice(page * limit, (page + 1) * limit).map((a, i) => ['<button class="rowlink callid" data-case="' + i + '">' + esc(a.call) + "</button>", a.att, esc(grade(a)), measure(a.decisions), a.retry ? "Yes" : "—"]);
+  el("attemptlist").innerHTML = rows.length ? table(["Call ID", "Attempt", "Assigned failure", "Model decisions", "Failed retry"], rows, [1, 3]) : '<p class="empty">No attempts match these filters.</p>';
+  el("attemptlist").querySelectorAll("[data-case]").forEach((btn) => btn.onclick = () => inspect(visibleRows[page * limit + Number(btn.dataset.case)]));
+  write("pageno", "Page " + (page + 1) + " of " + totalPages);
+  el("prev").disabled = !page;
+  el("next").disabled = page + 1 >= totalPages;
+}
+function inspect(a) {
+  const box = el("detail"), obs = d.observations.filter((o) => o.call === a.call && o.att === a.att), history = all.filter((z) => z.call === a.call).sort((u, v) => u.att - v.att);
+  const block = (t, body) => '<div class="line"><b>' + esc(t) + "</b>" + body + "</div>";
+  const fields = a.inputs == null ? "Exact delivered values unavailable for this attempt." : Object.entries(a.inputs).map(([f, v]) => esc(f) + " = " + esc(v === null ? "null" : String(v) === "" ? "(blank)" : v)).join("<br>") || "The delivery record contains no fields.";
+  box.innerHTML = '<h3>Call <span class="callid">' + esc(a.call) + "</span> · attempt " + a.att + "</h3>" + block("When the call was placed", fields) + block("Question schema", a.questions?.length ? a.questions.map(esc).join("<br>") : "The questions and branch sent on this attempt are unavailable.") + block("Bot and payer turns", a.turns?.length ? a.turns.map((t, i) => esc(t.speaker) + " · " + (i + 1) + " · " + esc(t.text)).join("<br>") : "Spoken turns are unavailable. Hex recorded " + esc(measure(a.decisions)) + " model decisions during this attempt.") + obs.map((o) => block(o.stage + " · " + o.field, esc(o.finding) + ' <span class="tag">' + esc(o.source) + "</span>")).join("") + block("Recorded failure", esc(grade(a))) + block("Failed attempts on this call", history.map((z) => "Attempt " + z.att + " · " + esc(grade(z))).join("<br>")) + '<span class="small lookup">QM lookup: Outbound → Audit → Load specific call. Select the customer, enter this call ID and attempt number, then open the read-only record.</span>';
+  if (d.robodialerId) {
+    const url = new URL("https://qm-portal.web.app/agents/audit");
+    url.search = new URLSearchParams({ robodialerId: d.robodialerId, callId: a.call, attemptId: String(a.att), autoLoad: "readOnly" });
+    const link = document.createElement("a");
+    link.className = "lookup";
+    link.href = url.href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Open this attempt in QM";
+    box.append(link);
+  }
+  box.hidden = false;
+  box.focus({ preventScroll: true });
+  box.scrollIntoView({ block: "nearest" });
+}
+el("prev").onclick = () => {
+  page--;
+  drawAttempts();
+};
+el("next").onclick = () => {
+  page++;
+  drawAttempts();
+};
+el("reset").onclick = () => {
+  clearControls();
+  drawAttempts();
+};
+for (const id of ["search", "reason", "attemptScope"]) el(id).addEventListener(id === "search" ? "input" : "change", () => {
+  page = 0;
+  el("detail").hidden = true;
+  drawAttempts();
+});
+write("coverage", d.coverage);
+el("findings").innerHTML = d.findings.map((f) => '<article class="panel"><h3>' + esc(f.title) + "</h3><p>" + esc(f.text) + "</p></article>").join("");
+const observations = d.observations;
+el("examples").innerHTML = observations.length ? observations.map((o, i) => '<article class="panel"><h3>' + esc(o.stage) + " · " + esc(o.field) + "</h3><p>" + esc(o.finding) + '</p><p class="small">' + esc(o.source) + " · attempt " + o.att + '</p><button data-example="' + i + '">Inspect this attempt</button></article>').join("") : '<p class="small">No individual reviewer observation was available.</p>';
+el("examples").querySelectorAll("[data-example]").forEach((b) => b.onclick = () => {
+  const o = observations[+b.dataset.example];
+  clearControls();
+  el("search").value = o.call;
+  openSection("attempts");
+  inspect(byKey.get(key(o)));
+});
+write("refscope", d.reference.scope);
+write("schemaCounts", all.filter((a) => a.inputs != null).length + " of " + all.length + " failed attempts have delivered input values in this report. " + all.filter((a) => a.questions?.length).length + " have historical questions. " + all.filter((a) => a.turns?.length).length + " have spoken-turn evidence.");
+const branchOptions = [...new Set(d.reference.questions.map((q) => q.branch).filter(Boolean))];
+listOpts(el("branch"), [["", "All branches"], ...branchOptions.map((b) => [b, b])]);
+el("branch").onchange = drawSchema;
+write("fieldHeading", "Input fields · " + d.reference.fields.length);
+write("questionHeading", "Questions and branches · " + d.reference.questions.length);
+function drawSchema() {
+  const q = el("schemaSearch").value.toLowerCase().trim(), fits = (x) => Object.values(x).some((v) => String(v ?? "").toLowerCase().includes(q));
+  const ref = d.reference;
+  const fieldRows = ref.fields.filter(fits).map((f) => [esc(f.name), esc(Array.isArray(f.aliases) ? f.aliases.join(", ") : f.aliases || "—")]);
+  const questionRows = ref.questions.filter((x) => fits(x) && (!el("branch").value || x.branch === el("branch").value)).map((x) => [esc(x.alias), esc(x.text) + (x.options?.length ? '<br><span class="small">Choices: ' + x.options.map(esc).join(" / ") + "</span>" : ""), esc(x.type || "Unspecified") + (typeof x.required === "boolean" ? '<br><span class="small">' + (x.required ? "Required" : "Optional") + "</span>" : ""), esc(x.condition || "Unspecified")]);
+  el("fields").innerHTML = fieldRows.length ? table(["Input name", "Alternate names"], fieldRows) : '<p class="empty">' + (q ? "No matching input names." : "No input definition was available.") + "</p>";
+  el("questions").innerHTML = questionRows.length ? table(["Question", "Meaning", "Answer type", "Branch or condition"], questionRows) : '<p class="empty">' + (q ? "No matching questions." : "No versioned question definition was available.") + "</p>";
+}
+el("schemaSearch").oninput = drawSchema;
+drawSchema();
+const wins = d.improvements.reduce((n, z) => n + z.wins, 0), pools = d.improvements.reduce((n, z) => n + z.failed, 0), retryPools = d.improvements.reduce((n, z) => n + z.retry, 0);
+const gain = (n) => "+" + (100 * n / c.total).toFixed(2) + " pts";
+write("gainlead", "At the same weekly volume, " + Math.ceil(c.total / 10) + " additional bot completions would add at least 10 percentage points. The rows model how many attempts each change would need to recover.");
+el("gain").innerHTML = table(["Problem", "Change to test", "Failed attempts", "Failed retries", "Extra completions", "Rate gain"], d.improvements.map((z) => [esc(z.problem), esc(z.action), z.failed, z.retry, z.wins, gain(z.wins)]).concat([["<b>Total</b>", "Distinct candidate attempts", pools, retryPools, wins, gain(wins)]]), [2, 3, 4, 5]);
+write("gaintotal", "If " + wins + " of " + pools + " distinct candidate failures became completions, the weekly rate would rise from " + pct(c.passed, c.total) + " to " + pct(c.passed + wins, c.total) + " (" + gain(wins) + "). These are recovery assumptions. Actual gains require a measured pilot.");
+rebuild();
+showSection();
+</script></body></html>

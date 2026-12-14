@@ -1,0 +1,1183 @@
+{
+ "report_date": "2026-12-10",
+ "week_start": "2026-11-30",
+ "excluded_batches": [
+  {
+   "id": "0HlRTlFgdnHMuTN7d1ii",
+   "note": "992 calls, weeks 11/23 and 11/30"
+  },
+  {
+   "id": "4YxMlZ1dfbPEzi3s4R0Y",
+   "note": "521 calls, week 11/30"
+  }
+ ],
+ "weekly": [
+  {
+   "wk": "2026-11-30",
+   "adonis_calls": 37648,
+   "adonis_succ": 76.87,
+   "robo_calls": 5192,
+   "robo_succ": 67.16
+  },
+  {
+   "wk": "2026-11-23",
+   "adonis_calls": 23047,
+   "adonis_succ": 78.64,
+   "robo_calls": 3693,
+   "robo_succ": 66.53
+  },
+  {
+   "wk": "2026-11-16",
+   "adonis_calls": 37503,
+   "adonis_succ": 77.07,
+   "robo_calls": 3006,
+   "robo_succ": 76.21
+  },
+  {
+   "wk": "2026-11-09",
+   "adonis_calls": 31785,
+   "adonis_succ": 78.67,
+   "robo_calls": 3524,
+   "robo_succ": 75.51
+  },
+  {
+   "wk": "2026-11-02",
+   "adonis_calls": 28770,
+   "adonis_succ": 78.96,
+   "robo_calls": 3043,
+   "robo_succ": 66.18
+  },
+  {
+   "wk": "2026-10-26",
+   "adonis_calls": 25049,
+   "adonis_succ": 81.3,
+   "robo_calls": 2204,
+   "robo_succ": 74.0
+  },
+  {
+   "wk": "2026-10-19",
+   "adonis_calls": 24288,
+   "adonis_succ": 83.26,
+   "robo_calls": 2447,
+   "robo_succ": 64.69
+  },
+  {
+   "wk": "2026-10-12",
+   "adonis_calls": 18375,
+   "adonis_succ": 85.93,
+   "robo_calls": 1468,
+   "robo_succ": 70.37
+  },
+  {
+   "wk": "2026-10-05",
+   "adonis_calls": 18464,
+   "adonis_succ": 78.86,
+   "robo_calls": 2059,
+   "robo_succ": 70.33
+  },
+  {
+   "wk": "2026-09-28",
+   "adonis_calls": 19165,
+   "adonis_succ": 79.47,
+   "robo_calls": 1855,
+   "robo_succ": 66.95
+  },
+  {
+   "wk": "2026-09-21",
+   "adonis_calls": 17555,
+   "adonis_succ": 78.97,
+   "robo_calls": 2086,
+   "robo_succ": 64.86
+  },
+  {
+   "wk": "2026-09-14",
+   "adonis_calls": 16689,
+   "adonis_succ": 75.36,
+   "robo_calls": 2268,
+   "robo_succ": 71.69
+  },
+  {
+   "wk": "2026-09-07",
+   "adonis_calls": 15805,
+   "adonis_succ": 77.26,
+   "robo_calls": 1503,
+   "robo_succ": 63.14
+  },
+  {
+   "wk": "2026-08-31",
+   "adonis_calls": 14157,
+   "adonis_succ": 78.76,
+   "robo_calls": 1723,
+   "robo_succ": 57.46
+  }
+ ],
+ "bot_only": {
+  "Adonis": [
+   42.0,
+   43.6
+  ],
+  "Robo": [
+   47.4,
+   51.5
+  ]
+ },
+ "human_touch": {
+  "Adonis": [
+   51.7,
+   47.9
+  ],
+  "Robo": [
+   29.5,
+   23.2
+  ]
+ },
+ "succ4": {
+  "Adonis": 100971,
+  "Robo": 10896
+ },
+ "causes": [
+  {
+   "cause": "Stuck in IVR",
+   "adonis": [
+    9761,
+    2667,
+    1658
+   ],
+   "robo": [
+    633,
+    258,
+    234
+   ]
+  },
+  {
+   "cause": "Member data",
+   "adonis": [
+    5319,
+    1808,
+    1000
+   ],
+   "robo": [
+    1217,
+    499,
+    338
+   ]
+  },
+  {
+   "cause": "Provider data",
+   "adonis": [
+    3504,
+    1164,
+    512
+   ],
+   "robo": [
+    296,
+    118,
+    61
+   ]
+  },
+  {
+   "cause": "Rep refuses / hangs up",
+   "adonis": [
+    2427,
+    642,
+    458
+   ],
+   "robo": [
+    440,
+    116,
+    117
+   ]
+  },
+  {
+   "cause": "Bad number",
+   "adonis": [
+    2333,
+    677,
+    424
+   ],
+   "robo": [
+    167,
+    76,
+    26
+   ]
+  },
+  {
+   "cause": "Wrong department",
+   "adonis": [
+    1582,
+    460,
+    227
+   ],
+   "robo": [
+    290,
+    96,
+    99
+   ]
+  },
+  {
+   "cause": "Claim / payment data",
+   "adonis": [
+    1321,
+    412,
+    222
+   ],
+   "robo": [
+    236,
+    101,
+    78
+   ]
+  },
+  {
+   "cause": "Office closed",
+   "adonis": [
+    1197,
+    465,
+    210
+   ],
+   "robo": [
+    121,
+    20,
+    37
+   ]
+  },
+  {
+   "cause": "Rep refuses AI",
+   "adonis": [
+    36,
+    7,
+    9
+   ],
+   "robo": [
+    510,
+    189,
+    102
+   ]
+  },
+  {
+   "cause": "Long wait",
+   "adonis": [
+    40,
+    3,
+    5
+   ],
+   "robo": [
+    270,
+    87,
+    51
+   ]
+  },
+  {
+   "cause": "Portal",
+   "adonis": [
+    432,
+    86,
+    77
+   ],
+   "robo": [
+    106,
+    37,
+    43
+   ]
+  },
+  {
+   "cause": "Voicemail",
+   "adonis": [
+    2,
+    0,
+    1
+   ],
+   "robo": [
+    25,
+    16,
+    9
+   ]
+  },
+  {
+   "cause": "Other",
+   "adonis": [
+    1058,
+    318,
+    120
+   ],
+   "robo": [
+    208,
+    92,
+    41
+   ]
+  }
+ ],
+ "cause_actions": {
+  "Provider data": "To-do 1",
+  "Stuck in IVR": "To-do 2-3",
+  "Bad number": "To-do 3",
+  "Rep refuses AI": "To-do 4",
+  "Member data": "To-do 1, 4",
+  "Claim / payment data": "To-do 5"
+ },
+ "payers": [
+  [
+   "Adonis",
+   "UNITED HEALTHCARE MEDICARE",
+   4915,
+   95.5,
+   3180,
+   95.9,
+   6052,
+   96.1
+  ],
+  [
+   "Adonis",
+   "UNITED HEALTHCARE",
+   4588,
+   92.2,
+   2589,
+   92.5,
+   4162,
+   89.7
+  ],
+  [
+   "Adonis",
+   "AETNA",
+   3347,
+   51.9,
+   1529,
+   63.8,
+   2273,
+   65.0
+  ],
+  [
+   "Adonis",
+   "OPTUM - VA COMMUNITY CARE NETW",
+   1705,
+   98.9,
+   1034,
+   99.6,
+   1543,
+   99.6
+  ],
+  [
+   "Adonis",
+   "MERITAIN HEALTH",
+   1637,
+   96.4,
+   928,
+   95.3,
+   1542,
+   97.0
+  ],
+  [
+   "Adonis",
+   "AETNA & AETNA/US HEALTHCARE",
+   1545,
+   71.7,
+   744,
+   70.4,
+   1472,
+   71.8
+  ],
+  [
+   "Adonis",
+   "HUMANA MEDICARE",
+   1210,
+   92.1,
+   684,
+   95.8,
+   1030,
+   93.9
+  ],
+  [
+   "Adonis",
+   "UNITED HEALTHCARE FL MEDICAID",
+   927,
+   97.7,
+   946,
+   98.7,
+   902,
+   97.2
+  ],
+  [
+   "Adonis",
+   "WELLCARE MEDICARE",
+   803,
+   94.0,
+   619,
+   94.8,
+   877,
+   93.2
+  ],
+  [
+   "Adonis",
+   "WELLCARE KY MEDICAID",
+   792,
+   94.1,
+   506,
+   98.6,
+   537,
+   92.6
+  ],
+  [
+   "Robo",
+   "AETNA COMMERCIAL",
+   728,
+   53.2,
+   416,
+   55.8,
+   346,
+   56.9
+  ],
+  [
+   "Adonis",
+   "UNITED MEDICAL RESOURCES",
+   714,
+   68.8,
+   394,
+   62.2,
+   913,
+   54.5
+  ],
+  [
+   "Adonis",
+   "CIGNA",
+   591,
+   79.4,
+   324,
+   77.8,
+   717,
+   74.1
+  ],
+  [
+   "Adonis",
+   "AETNA MEDICARE",
+   556,
+   89.9,
+   286,
+   83.2,
+   413,
+   82.3
+  ],
+  [
+   "Adonis",
+   "ALLEGIANCE/ALLEGIANCE BENEFIT PLAN MANAGEMENT",
+   460,
+   95.4,
+   263,
+   94.7,
+   367,
+   95.9
+  ],
+  [
+   "Robo",
+   "HEALTHFIRST MEDICAID",
+   447,
+   85.7,
+   264,
+   89.8,
+   376,
+   91.2
+  ],
+  [
+   "Adonis",
+   "MERIDIAN HEALTH IL MEDICAID",
+   437,
+   78.5,
+   415,
+   78.1,
+   447,
+   65.5
+  ],
+  [
+   "Adonis",
+   "SUPERIOR HEALTH PLAN TX MEDICAID",
+   437,
+   94.7,
+   414,
+   94.2,
+   380,
+   96.1
+  ],
+  [
+   "Robo",
+   "HEALTHFIRST MEDICARE MANAGED",
+   429,
+   89.7,
+   196,
+   90.8,
+   239,
+   89.1
+  ],
+  [
+   "Adonis",
+   "HUMANA",
+   406,
+   78.6,
+   295,
+   80.0,
+   755,
+   78.5
+  ],
+  [
+   "Robo",
+   "MEDICAL MUTUAL OF OHIO",
+   346,
+   69.1,
+   290,
+   60.7,
+   0,
+   null
+  ],
+  [
+   "Adonis",
+   "BCBS NH",
+   326,
+   75.2,
+   244,
+   65.2,
+   236,
+   63.1
+  ],
+  [
+   "Adonis",
+   "SUNFLOWER HEALTH PLAN",
+   326,
+   88.7,
+   187,
+   92.0,
+   320,
+   89.1
+  ],
+  [
+   "Adonis",
+   "BLUE CROSS CO",
+   323,
+   45.2,
+   133,
+   45.1,
+   55,
+   40.0
+  ],
+  [
+   "Adonis",
+   "UHC",
+   318,
+   46.5,
+   220,
+   47.3,
+   384,
+   39.3
+  ],
+  [
+   "Adonis",
+   "BCBS OH",
+   300,
+   48.7,
+   234,
+   50.0,
+   406,
+   51.0
+  ],
+  [
+   "Adonis",
+   "OSCAR",
+   292,
+   57.9,
+   158,
+   62.7,
+   262,
+   66.4
+  ],
+  [
+   "Adonis",
+   "BLUE CROSS NC",
+   290,
+   83.1,
+   136,
+   85.3,
+   32,
+   84.4
+  ],
+  [
+   "Adonis",
+   "SUNFLOWER HEALTH PLAN KS MEDICAID",
+   285,
+   91.6,
+   319,
+   95.0,
+   249,
+   92.0
+  ],
+  [
+   "Robo",
+   "AETNA MEDICARE",
+   278,
+   79.5,
+   239,
+   82.0,
+   227,
+   84.6
+  ]
+ ],
+ "drivers": [
+  [
+   "Adonis",
+   "DOWN",
+   "Aetna: 800-264-4000 volume x4",
+   "246 -> 1,029 Hospital Billing calls on this line at 24%; fails on facility name / address / TIN and member ID",
+   "-1.7 pts"
+  ],
+  [
+   "Adonis",
+   "DOWN",
+   "Aetna 888-632-3862 and 800-624-0756",
+   "Hospital Billing 65% -> 53% and 58% -> 54%; Template Appeal on 3862 57% -> 41%; 99 new payer escalations",
+   "(in Aetna)"
+  ],
+  [
+   "Adonis",
+   "DOWN",
+   "UHC FL Medicaid / UHC Medicare (smaller share)",
+   "98.7% -> 97.7%; 95.9% -> 95.5%; share of easy calls fell",
+   "-0.5 pts"
+  ],
+  [
+   "Adonis",
+   "DOWN",
+   "Allegiance Benefit Plan Mgmt",
+   "84.3% -> 55.3% (235 calls); 75 calls went to 800-244-6224 at 11%",
+   "-0.2 pts"
+  ],
+  [
+   "Adonis",
+   "DOWN",
+   "Blue Cross FL",
+   "66.9% -> 45.6% (239 calls); BlueCard line 800-676-2583 at 20%",
+   "-0.1 pts"
+  ],
+  [
+   "Adonis",
+   "DOWN",
+   "Humana Medicare",
+   "95.8% -> 92.1% (1,210 calls); claim / payment data fails 12 -> 53",
+   "-0.1 pts"
+  ],
+  [
+   "Adonis",
+   "DOWN",
+   "WellCare KY Medicaid",
+   "98.6% -> 94.1% (792 calls)",
+   "-0.1 pts"
+  ],
+  [
+   "Adonis",
+   "UP",
+   "United Medical Resources (UMR)",
+   "62.2% -> 68.8% (714 calls); dead UMR line 866-868-8303 got 0 calls",
+   "+0.1 pts"
+  ],
+  [
+   "Adonis",
+   "UP",
+   "Aetna Medicare",
+   "83.2% -> 89.9% (556 calls)",
+   "+0.1 pts"
+  ],
+  [
+   "Adonis",
+   "UP",
+   "United Healthcare (bigger share)",
+   "92.5% -> 92.2% on 4,588 calls",
+   "+0.1 pts"
+  ],
+  [
+   "Adonis",
+   "UP",
+   "BCBS NH / Meritain",
+   "65.2% -> 75.2% (326 calls); 95.3% -> 96.4% (1,637 calls)",
+   "+0.2 pts"
+  ],
+  [
+   "Robo",
+   "DOWN",
+   "United Healthcare of Ohio",
+   "79.1% -> 54.9%; 43 -> 164 calls",
+   "-1.0 pts"
+  ],
+  [
+   "Robo",
+   "DOWN",
+   "Aetna Commercial",
+   "55.8% -> 53.2% on 728 calls (was 416); 0% human fallback; member ID fails 106 -> 212",
+   "-0.7 pts"
+  ],
+  [
+   "Robo",
+   "DOWN",
+   "Antidote Health Plan of Ohio",
+   "81.6% -> 67.6% (225 calls); 0% human fallback",
+   "-0.6 pts"
+  ],
+  [
+   "Robo",
+   "DOWN",
+   "Cigna / Group Management Services (new)",
+   "6 -> 68 calls at 17.6%; 55 reps refused AI",
+   "-0.6 pts"
+  ],
+  [
+   "Robo",
+   "UP",
+   "Empire BC/BS Commercial",
+   "22.8% -> 33.8% (142 calls)",
+   "+0.7 pts"
+  ],
+  [
+   "Robo",
+   "UP",
+   "Healthfirst Medicare / Commercial",
+   "more volume at 90-93%",
+   "+1.1 pts"
+  ],
+  [
+   "Robo",
+   "UP",
+   "Medical Mutual of Ohio",
+   "60.7% -> 69.1% (346 calls)",
+   "+0.5 pts"
+  ],
+  [
+   "Robo",
+   "UP",
+   "Fidelis Medicaid / Medicare",
+   "65.7% -> 86.5%; 55.2% -> 80.6%",
+   "+0.6 pts"
+  ],
+  [
+   "Robo",
+   "UP",
+   "Cigna / Reflect Health",
+   "35.7% -> 54.4% (68 calls)",
+   "+0.2 pts"
+  ]
+ ],
+ "scripts": [
+  [
+   "Adonis",
+   "Claim Status - Hospital Billing",
+   19572,
+   82.8,
+   11972,
+   87.0,
+   88.1,
+   47
+  ],
+  [
+   "Adonis",
+   "Adonis - Claim Status - 20251211",
+   12349,
+   65.6,
+   7702,
+   62.2,
+   64.5,
+   52
+  ],
+  [
+   "Adonis",
+   "Enhanced Denials (claim not found+denied only)",
+   2052,
+   74.8,
+   1423,
+   79.0,
+   75.6,
+   64
+  ],
+  [
+   "Adonis",
+   "Adonis - Referral ID",
+   1702,
+   99.0,
+   1030,
+   99.8,
+   99.1,
+   1
+  ],
+  [
+   "Adonis",
+   "Template Appeal Follow Up",
+   1636,
+   76.1,
+   838,
+   84.1,
+   82.3,
+   54
+  ],
+  [
+   "Adonis",
+   "Appeal Follow Up (New 8.14.26)",
+   227,
+   44.1,
+   0,
+   null,
+   56.2,
+   85
+  ],
+  [
+   "Robo",
+   "Adonis - Claim Status - 20260129",
+   2878,
+   60.5,
+   1855,
+   59.8,
+   61.5,
+   15
+  ],
+  [
+   "Robo",
+   "Claim Status - Hospital Billing 20260211",
+   1348,
+   73.7,
+   835,
+   67.7,
+   71.1,
+   20
+  ],
+  [
+   "Robo",
+   "Appeal Follow Up (New 8.14.26)",
+   966,
+   78.1,
+   1003,
+   78.0,
+   77.9,
+   52
+  ]
+ ],
+ "cnf": [
+  [
+   "BCBS-TX",
+   "Adonis",
+   1198,
+   121,
+   17
+  ],
+  [
+   "AETNA",
+   "Adonis",
+   9467,
+   97,
+   53
+  ],
+  [
+   "AETNA & AETNA/US HEALTHCARE",
+   "Adonis",
+   4986,
+   64,
+   19
+  ],
+  [
+   "BCBS-IL",
+   "Adonis",
+   217,
+   25,
+   6
+  ],
+  [
+   "BCBS-TN",
+   "Adonis",
+   486,
+   22,
+   3
+  ],
+  [
+   "AETNA COMMERCIAL",
+   "Adonis - Robo",
+   1721,
+   20,
+   14
+  ],
+  [
+   "BLUE CROSS FL",
+   "Adonis",
+   918,
+   18,
+   9
+  ],
+  [
+   "MERITAIN HEALTH",
+   "Adonis",
+   5346,
+   17,
+   0
+  ],
+  [
+   "HEALTHSPRING",
+   "Adonis",
+   1037,
+   13,
+   0
+  ],
+  [
+   "ALLEGIANCE BENEFIT PLAN MGMT",
+   "Adonis",
+   769,
+   12,
+   4
+  ]
+ ],
+ "swaps": [
+  [
+   "UHC",
+   "Adonis",
+   "8008882998",
+   1087,
+   47,
+   478,
+   "80 / 110 / 288",
+   282,
+   50,
+   "8778423210",
+   81,
+   1153,
+   386
+  ],
+  [
+   "AETNA",
+   "Adonis",
+   "8886323862",
+   3009,
+   60,
+   226,
+   "29 / 42 / 155",
+   988,
+   52,
+   "8003531232",
+   97,
+   616,
+   220
+  ],
+  [
+   "AETNA",
+   "Adonis",
+   "8006240756",
+   1886,
+   69,
+   164,
+   "13 / 33 / 118",
+   561,
+   57,
+   "8003531232",
+   97,
+   616,
+   160
+  ],
+  [
+   "ALLEGIANCE + ALLEGIANCE BENEFIT PLAN MGMT",
+   "Adonis",
+   "8002446224",
+   212,
+   10,
+   152,
+   "28 / 58 / 66",
+   119,
+   9,
+   "8003426510",
+   94,
+   856,
+   145
+  ],
+  [
+   "UNITED BEHAVIORAL HEALTH-UHC",
+   "Adonis",
+   "8663746060",
+   300,
+   51,
+   115,
+   "12 / 24 / 79",
+   106,
+   58,
+   "8777026342",
+   71,
+   104,
+   82
+  ],
+  [
+   "ALLIED BENEFIT SYSTEMS",
+   "Adonis",
+   "8557963741",
+   85,
+   0,
+   81,
+   "43 / 0 / 38",
+   22,
+   0,
+   "8554423477",
+   97,
+   35,
+   79
+  ],
+  [
+   "UNITED HEALTHCARE MEDICARE",
+   "Adonis",
+   "8558224325",
+   288,
+   70,
+   77,
+   "6 / 2 / 69",
+   110,
+   67,
+   "8888668297",
+   98,
+   20561,
+   75
+  ],
+  [
+   "BLUE CROSS FL",
+   "Adonis",
+   "8006762583",
+   178,
+   22,
+   98,
+   "18 / 14 / 66",
+   46,
+   20,
+   "8007272227",
+   68,
+   1829,
+   67
+  ],
+  [
+   "HORIZON NJ HEALTH",
+   "Adonis",
+   "8006829091",
+   154,
+   36,
+   72,
+   "3 / 3 / 66",
+   35,
+   46,
+   "8559555590",
+   85,
+   46,
+   61
+  ],
+  [
+   "BCBS-GA",
+   "Adonis",
+   "8888147566",
+   65,
+   0,
+   64,
+   "39 / 0 / 25",
+   18,
+   0,
+   "8002822473",
+   89,
+   61,
+   57
+  ]
+ ],
+ "text": {
+  "title": "Adonis: path from ~77% (Adonis) / ~67% (Robo) to 85-90% success",
+  "tldr": [
+   "<b>Adonis fell 1.8 pts to 76.9%</b> on 37,648 calls (+63% volume after Thanksgiving). Adonis is at its lowest since mid-September; the 4-week rate is 77.7%.",
+   "<b>Why Adonis fell: Aetna.</b> Aetna fell from 63.8% to 51.9% on 3,347 calls, which cost 1.7 pts alone. Calls to Aetna 800-264-4000 rose from 246 to 1,029 and succeed 24% of the time. Reps reject the facility name, address or TIN, or the member ID. The 888-632-3862 line (now a virtual assistant) also fell from 65% to 53%. Hospital Billing fell from 87.0% to 82.8%, mostly from Aetna.",
+   "<b>Why Adonis is still high.</b> UHC Medicare 95.5% (4,915 calls), United Healthcare 92.2% (4,588), VA CCN 98.9%, Meritain 96.4%, UHC FL Medicaid 97.7%, Referral ID 99%. UMR rose from 62.2% to 68.8%.",
+   "<b>Robo rose 0.6 pts to 67.2%</b> on 5,192 calls, still below its 3-week average (72.8%). Empire, Medical Mutual of Ohio, Fidelis and Healthfirst improved. New Ohio volume pulled it down: UHC of Ohio fell from 79% to 55%, Antidote from 82% to 68%, and Cigna / GMS started at 18%. Robo human touch fell from 29.5% to 23.2%.",
+   "<b>What we need from Adonis.</b> Confirm the billing facility name / address / TIN for the Aetna 800-264-4000 calls (To-do 1). Approve the number swaps (To-dos 2-3). Give the BCBS-TX claim # format, or approve a pause."
+  ],
+  "went_well": [
+   [
+    "Adonis",
+    "UMR 62% -> 69% (714 calls); the dead UMR line 866-868-8303 got no calls."
+   ],
+   [
+    "Adonis",
+    "Aetna Medicare 83% -> 90% (556 calls); BCBS NH 65% -> 75% (326 calls); Meritain 95% -> 96% (1,637 calls)."
+   ],
+   [
+    "Adonis",
+    "Claim Status 20251211 62% -> 66% on 12,349 calls; Referral ID 99% on 1,702 calls."
+   ],
+   [
+    "Adonis",
+    "The 12/3 swaps for UnitedHealth Shared Services (888-830-0179) and BCBS NC (800-571-7942) are live: 0 calls on the old lines."
+   ],
+   [
+    "Robo",
+    "Empire BC/BS Commercial 23% -> 34%; Medical Mutual of Ohio 61% -> 69%; Fidelis Medicaid 66% -> 87%; Fidelis Medicare 55% -> 81%."
+   ],
+   [
+    "Robo",
+    "Hospital Billing 20260211 68% -> 74%; Healthfirst Commercial 85% -> 93%; highest Robo volume in 14 weeks (5,192 calls)."
+   ],
+   [
+    "Both",
+    "Bot-only success rose: Adonis 42.0% -> 43.6%, Robo 47.4% -> 51.5%."
+   ]
+  ],
+  "went_bad": [
+   [
+    "Adonis",
+    "Aetna 63.8% -> 51.9% on 3,347 calls (-1.7 pts on its own): 800-264-4000 volume x4 at 24%, and the 3862 virtual assistant."
+   ],
+   [
+    "Adonis",
+    "Hospital Billing 87.0% -> 82.8% on 19,572 calls. Aetna explains most of it (62% -> 51% on 2,792 HB calls)."
+   ],
+   [
+    "Adonis",
+    "Allegiance Benefit Plan Mgmt 84% -> 55%; Blue Cross FL 67% -> 46%; Humana Medicare 95.8% -> 92.1%; WellCare KY 98.6% -> 94.1%."
+   ],
+   [
+    "Adonis",
+    "BCBS-TX 2.6% and BCBS NY 9.3% still near zero; Blue Cross CO 45% on 323 calls (2.4x volume, stuck in IVR)."
+   ],
+   [
+    "Robo",
+    "UHC of Ohio 79% -> 55% (164 calls); Antidote 82% -> 68%; Cigna / GMS new at 18% (AI refusals); Aetna Commercial 53% with no human fallback."
+   ]
+  ],
+  "todos": [
+   [
+    "1",
+    "<b>Aetna 800-264-4000 (Hospital Billing).</b> 1,029 calls last week at 24%, up from 246. Aetna fails on facility name / address / TIN rose from 138 to 561 last week; member ID fails from 190 to 398. Send Adonis the failed calls by facility; Adonis confirms the billing name / address / TIN Aetna has on file.",
+    "SuperDial -> Adonis",
+    "This week",
+    "Adonis +0.8 pt"
+   ],
+   [
+    "2",
+    "<b>Aetna 888-632-3862 and 800-624-0756.</b> Pilot 800-353-1232 (97%, n=616). 3862 is now an Aetna virtual assistant (no transfer, badge / SSN auth); it fell 65% -> 53% and took Template Appeal Follow Up 84% -> 76%.",
+    "SuperDial; Adonis OKs",
+    "This / next week",
+    "~380 successes / 4 wks"
+   ],
+   [
+    "3",
+    "<b>Swap the remaining bad lines</b> (list at the end): UHC 800-888-2998 is still dialed (282 calls, 50%); Allegiance 800-244-6224 (9%); Allied Benefit, BCBS-GA, Blue Cross FL BlueCard line.",
+    "SuperDial; Adonis OKs",
+    "This week",
+    "~930 successes / 4 wks"
+   ],
+   [
+    "4",
+    "<b>Robo human fallback for Aetna Commercial, UHC of Ohio, Antidote, Cigna / GMS.</b> Robo human touch fell 29.5% -> 23.2%. Aetna Commercial (728 calls) and Antidote get 0% human; Cigna / GMS reps refused AI on 55 of 68 calls.",
+    "SuperDial",
+    "This week",
+    "Robo +2-3 pts"
+   ],
+   [
+    "5",
+    "<b>BCBS-TX (2.6%) and BCBS NY (9.3%).</b> 492 calls last week, ~28 successes. No claim # format answer yet. Pause both, or move them human-first / to portal, until Adonis confirms the format.",
+    "SuperDial -> Adonis",
+    "Decide this week",
+    "Adonis +0.9 pts if paused"
+   ]
+  ],
+  "todo_note": "Gains are estimates from last week's mix. I did not verify the new lines in To-dos 2-3 for claim status. Confirm each line before you switch. Status of the 12/3 to-dos: UHC 800-888-2998 swap not done; UnitedHealth Shared Services done; Robo human fallback not done (human touch fell); BCBS-TX unresolved (2.6%).",
+  "score_note": "The week of 11/23 includes Thanksgiving (11/26).",
+  "drivers_note": "<b>Read:</b> Adonis -1.8 pts: Aetna alone is -1.7 pts. Gains on UMR, Aetna Medicare, BCBS NH and Meritain offset the smaller drops. Robo +0.6 pts: Empire, Healthfirst, Medical Mutual of Ohio and Fidelis gains are larger than the new Ohio / Cigna losses. Pts = points of the account's WoW change from that payer (rate change + volume mix).",
+  "causes_note": "<b>Where the points go:</b> Stuck in IVR is still the biggest Adonis loss (~7.5 pts). Provider data rose from 2.2 to 3.1 pts last week, over half of it on Aetna. For Robo, member data is the biggest loss (9.6 pts last week). Rep refuses AI rose to 3.6 pts (Cigna / GMS, Buckeye). Pts lost = unsuccessful calls in the cause / all completed calls, from the latest failed attempt's reason.",
+  "cnf_note": "Claim not found = the latest failed attempt says the payer could not match the claim (claim_number_incorrect, claim_id_incorrect, claim_no_match). Remediation: SuperDial checks the claim # / ID format with the payer. Adonis corrects it if confirmed. BCBS-TX is still the largest (121 calls, 10.1%).",
+  "swaps_note": "Swap to = the best line for the same payer across SuperDial (last 60 days, 30+ calls), at least 15 pts better. Number fails = dead line, wrong department or stuck in IVR on the current number (last 4 full weeks). Successes back = number fails x success on the new line. Dropped from the 12/3 list because the old line got no calls last week: UnitedHealth Shared Services, UMR 866-868-8303, BCBS NC 800-571-7942. Pilot lines with n&lt;50 first. Confirm each new line handles claim status before you switch.",
+  "excl_detail": "(both Adonis; no Robo calls)"
+ }
+}

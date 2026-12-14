@@ -1,0 +1,390 @@
+{
+ "report_date": "2026-12-07",
+ "tldr": "<b>TL;DR: volume more than doubled, and success held.</b> We finished <b>10,458 claims</b> in batches due 11/30 – 12/4, against an average of 4,069 a week over the prior three weeks. Success was <b>65.3%</b>, against <b>63.3%</b> over the prior three weeks (adjusted: <b>67.5%</b> vs <b>67.0%</b>). The rate rose through the week, from 63.2% on the 12/2 batch to 68.6% on the 12/4 batch. The main loss: phone-menu (IVR) failures rose to 13.1% of claims, from 10.5%. Against last week's 70.2% (a short Thanksgiving week), the drop comes from small payers sent in larger numbers, not from new payers (page 4). 15 claims from this week are still in progress. No batches were due on 12/5 or 12/6.",
+ "sd_note": "Blue Cross of California moves to SuperDial's claims line 800-677-6669 (67% success across clients at the 12/2 check, vs 28.5% on Anthem / Blue Cross of California this week).",
+ "why": {
+  "heading": "Why success fell from last week (70.2% to 65.3%)",
+  "box": "<b>Small payers that came in larger numbers caused the drop. New payers did not.</b> Payers we called in the week of 11/23 held at\n70.9%. The tail of small payers grew to 2,549 claims and completed 47.9%. Payers Health Prime never sent before 11/30 were only 2.7% of claims.\nThirteen payers below explain 443 failed claims, about 4.2 points.",
+  "mix_rows": [
+   {
+    "label": "Had 10+ claims in the week of 11/23",
+    "claims": "7,909",
+    "rate": "70.9%",
+    "cls": "good"
+   },
+   {
+    "label": "New or rare in the week of 11/23",
+    "claims": "2,549",
+    "rate": "47.9%"
+   },
+   {
+    "label": "of which never sent before 11/30",
+    "claims": "284",
+    "rate": "33.8%",
+    "cls": "bad",
+    "kind": "sub"
+   },
+   {
+    "label": "All claims",
+    "claims": "10,458",
+    "rate": "65.3%",
+    "kind": "total"
+   }
+  ],
+  "meaning": [
+   "Payers we called last week did not get worse overall: 70.9% vs 70.2%.",
+   "Never-sent payers cost about 0.9 points. 127 of the 175 names had one claim each.",
+   "Claims on numbers we had not dialed since 11/9 completed 27.9%, against 67.6% on known numbers."
+  ],
+  "payers_heading": "Payers sent in larger numbers that we complete poorly",
+  "payers_intro": "Week of 11/30. \"Better number\" = the best number for the same payer across all SuperDial clients in the last 60 days. A payer can run\ndifferent lines for different plans, so SuperDial tests each change before it switches.",
+  "payers": [
+   [
+    "Sedgwick CMS (3 names)",
+    "106",
+    "12%",
+    "Phone menu (53)",
+    "<span class='mono'>888-777-7039</span> 0 of 37; <span class='mono'>866-495-7844</span> 12 of 55",
+    "<span class='mono'>888-627-7586</span>: 75% of 330",
+    "SuperDial tests"
+   ],
+   [
+    "Health Share of Oregon",
+    "105",
+    "63%",
+    "Rep refused (18)",
+    "<span class='mono'>855-722-8208</span> 66 of 105",
+    "Only number seen",
+    "SuperDial (script)"
+   ],
+   [
+    "SelectHealth Utah",
+    "57",
+    "26%",
+    "Menu / wrong dept (26)",
+    "<span class='mono'>800-538-5038</span> 5 of 40",
+    "<span class='mono'>800-222-6358</span>: 61% of 555 (10 of 12 here)",
+    "Health Prime; SuperDial"
+   ],
+   [
+    "BCBS of Nebraska",
+    "54",
+    "17%",
+    "Wrong department (17)",
+    "<span class='mono'>844-201-0763</span> 8 of 53",
+    "None better (best 34%)",
+    "SuperDial (route)"
+   ],
+   [
+    "Unicare",
+    "40",
+    "42%",
+    "Wrong department (12)",
+    "<span class='mono'>877-633-6396</span> 16 of 37",
+    "None better",
+    "SuperDial (route)"
+   ],
+   [
+    "Healthez",
+    "37",
+    "5%",
+    "Wrong number / menu (33)",
+    "<span class='mono'>952-896-4872</span> 0 of 33",
+    "<span class='mono'>844-449-5553</span>: 58% of 197",
+    "Health Prime"
+   ],
+   [
+    "Medical Benefits",
+    "37",
+    "41%",
+    "Phone menu (16)",
+    "<span class='mono'>800-686-8425</span> 15 of 37",
+    "Same: 65% over 60 days",
+    "SuperDial (menu)"
+   ],
+   [
+    "HMSA (Hawaii)",
+    "36",
+    "0%",
+    "HMSA provider # missing (23)",
+    "<span class='mono'>800-790-4672</span> 0 of 32",
+    "<span class='mono'>800-440-0640</span>: 54% of 74",
+    "Health Prime (provider #); SuperDial"
+   ],
+   [
+    "Optum Care Network",
+    "34",
+    "24%",
+    "Facility name missing (11)",
+    "<span class='mono'>800-839-2177</span> 8 of 34",
+    "Varies by region",
+    "Health Prime (facility)"
+   ],
+   [
+    "Anthem BCBS Partnership Plan",
+    "29",
+    "14%",
+    "Placeholder number (24)",
+    "<span class='mono'>888-888-8888</span> 0 of 24",
+    "—",
+    "Health Prime"
+   ],
+   [
+    "BCBS Kentucky (Anthem)",
+    "28",
+    "18%",
+    "Menu / wrong dept (17)",
+    "<span class='mono'>888-650-4133</span> 2 of 18",
+    "<span class='mono'>800-676-2583</span>: 71% of 101",
+    "SuperDial tests"
+   ],
+   [
+    "Tricare West",
+    "24",
+    "8%",
+    "Old number (20)",
+    "<span class='mono'>844-866-9378</span> 0 of 20",
+    "<span class='mono'>888-874-9378</span>: 9 of 20 (4 weeks)",
+    "Health Prime (flagged)"
+   ],
+   [
+    "Berkshire Hathaway (new)",
+    "12",
+    "0%",
+    "Claim # / member fields (10)",
+    "<span class='mono'>800-356-5750</span> 0 of 10",
+    "<span class='mono'>800-673-2465</span>: 73% of 172",
+    "SuperDial tests"
+   ]
+  ],
+  "total": [
+   "599",
+   "26%",
+   "443 failed claims"
+  ],
+  "outro": "If six of the better numbers (all but HMSA, which also needs the provider #) perform at their cross-client rate, about 90 more claims complete (+0.9 points). The rest needs menu\nroutes (Sedgwick, BCBS Nebraska, Unicare, Medical Benefits) and missing fields from Health Prime (HMSA provider #, Optum facility name).\nMain failures come from failure codes. I did not listen to these calls."
+ },
+ "deck": {
+  "week_notes": {
+   "2026-11-23": "(Thanksgiving)"
+  },
+  "went_well": {
+   "headline": "Success held at record volume",
+   "bullets": [
+    "success_rate",
+    "batch_day:2026-12-02:2026-12-04",
+    "WRONG_DEPT",
+    "INCORRECT",
+    "MISSING",
+    "NUM_SD"
+   ],
+   "happening": "The Thanksgiving backlog cleared in one week: 10,458 claims finished and 15 are still open. Most failure types took a smaller share of claims.",
+   "next_step": "Keep the number-matching and routing changes in place.",
+   "highlight": {
+    "group": "Allied Pacific (APC)",
+    "lines": [
+     "points at Allied",
+     "Pacific (APC) on",
+     "262 claims"
+    ]
+   },
+   "groups": [
+    "Allied Pacific (APC)",
+    "Other BCBS plans",
+    "Health Net",
+    "Global Care",
+    "Healthcare LA IPA",
+    [
+     "Healthfirst",
+     true
+    ]
+   ],
+   "happening2": "Healthfirst was the largest group, with 1,352 claims at 90.4%. Other BCBS plans rose 12.7 points on 607 claims.",
+   "next_step2": "Next target at Other BCBS: 844-201-0763, at 15% this week."
+  },
+  "missed": {
+   "metric": "NO_REP",
+   "metric_label": "phone-menu",
+   "metric_title": "Phone menus (IVR)",
+   "happening": "The menu had no path to a rep, or the hold ran out. UHC 877-842-3210 had 75 menu failures but completes 80%. Sedgwick 888-777-7039 completed 0 of 40.",
+   "next_step": "SuperDial to fix dead-end branches at UHC, Healthfirst and MetroPlus, and map new routes at Anthem and Sedgwick.",
+   "highlight": {
+    "group": "Molina",
+    "lines": [
+     "points at Molina",
+     "on 238 claims",
+     ""
+    ]
+   },
+   "groups": [
+    "Molina",
+    "Blue Shield of California",
+    "Humana",
+    [
+     "UnitedHealthcare (incl. AARP, UBH, UMR)",
+     true
+    ],
+    "Aetna (all lines)"
+   ],
+   "happening2": "Molina lost on phone menus (43 of 84 failures). Humana lacked check / EFT numbers (58). Blue Shield of CA lacked facility names. Angeles IPA, Preferred IPA and LA Care sent 403 claims.",
+   "next_step2": "SuperDial: Molina menu path. Health Prime: Humana check / EFT numbers; remove the excluded payers."
+  },
+  "who_fixes": {
+   "superdial": "Fixing dead-end menu branches at UHC 877-842-3210, Healthfirst, MetroPlus and Healthcare LA IPA. New routes at Anthem 800-541-6652 / 800-444-2726, Sedgwick and Molina. Cigna 800-882-4462 reached the wrong department on 37 claims.",
+   "superdial_next": "SuperDial to report each fix next week. We also review the 661 calls where the payer could not match a field.",
+   "health_prime": "371 claims lacked a field the payer needed, and 241 went to a wrong or dead number. 403 claims came from payers Health Prime asked us to exclude; 65 completed.",
+   "health_prime_next": "Health Prime to send the missing fields and replace the wrong numbers. Switch Blue Cross of CA to 800-677-6669."
+  },
+  "wrong_numbers": {
+   "next_steps": [
+    "1. Health Prime to correct the 34 new numbers (list in the CSV).",
+    "2. Health Prime to replace the flagged numbers and stop sending 888-888-8888."
+   ],
+   "footnotes": [
+    "Blue Cross of CA: SuperDial's 800-677-6669 completed 67% of claim-status calls across clients at the 12/2 check."
+   ]
+  },
+  "next_steps": {
+   "title": "SuperDial fixes phone menus first; Health Prime updates numbers, payers and fields",
+   "rows": {
+    "2": [
+     "Fix dead-end menu branches at UHC, Healthfirst, MetroPlus, Healthcare LA IPA",
+     "1,371 IVR failures (13.1%)"
+    ],
+    "3": [
+     "New routes at Anthem CA, Sedgwick, Molina; Cigna 800-882-4462 department",
+     "422 wrong department"
+    ],
+    "4": [
+     "Test the better numbers (Sedgwick, BCBS KY, Berkshire); route SelectHealth",
+     "About 90 claims a week (+0.9 pts)"
+    ],
+    "6": [
+     "Correct 34 new wrong numbers; replace flagged ones and 888-888-8888",
+     "48 new, 193 already flagged"
+    ],
+    "7": [
+     "Switch Blue Cross of CA to SuperDial's 800-677-6669",
+     "28.5% this week"
+    ],
+    "8": [
+     "Remove Angeles IPA, Preferred IPA and LA Care from batches",
+     "403 claims, 65 completed"
+    ],
+    "9": [
+     "Send missing fields (claim #, check / EFT #, facility name, provider ID)",
+     "371 failed; Humana check / EFT 58"
+    ]
+   }
+  },
+  "better_numbers": {
+   "rows": [
+    {
+     "section": "Found this week"
+    },
+    {
+     "payer": "SelectHealth Utah",
+     "cells": [
+      "57 claims, 26%",
+      "800-538-5038: 5 of 40",
+      "800-222-6358: 61% of 555 (10 of 12 here)",
+      "Health Prime: send it; SuperDial: route"
+     ]
+    },
+    {
+     "payer": "Healthez",
+     "cells": [
+      "37 claims, 5%",
+      "952-896-4872: 0 of 33",
+      "844-449-5553: 58% of 197",
+      "Health Prime: replace the number"
+     ]
+    },
+    {
+     "payer": "Sedgwick CMS (3 names)",
+     "cells": [
+      "106 claims, 12%",
+      "888-777-7039: 0 of 37",
+      "888-627-7586: 75% of 330",
+      "SuperDial: test (varies by client)"
+     ]
+    },
+    {
+     "payer": "BCBS Kentucky (Anthem)",
+     "cells": [
+      "28 claims, 18%",
+      "888-650-4133: 2 of 18",
+      "800-676-2583: 71% of 101",
+      "SuperDial: test first"
+     ]
+    },
+    {
+     "payer": "HMSA (Hawaii)",
+     "cells": [
+      "36 claims, 0%",
+      "800-790-4672: 0 of 32",
+      "800-440-0640: 54% of 74",
+      "Health Prime: provider #; SuperDial: switch"
+     ]
+    },
+    {
+     "payer": "Berkshire Hathaway (new)",
+     "cells": [
+      "12 claims, 0%",
+      "800-356-5750: 0 of 10",
+      "800-673-2465: 73% of 172",
+      "SuperDial: test first"
+     ]
+    },
+    {
+     "section": "Flagged before, still on requests"
+    },
+    {
+     "payer": "Blue Cross of California",
+     "cells": [
+      "224 claims, 25%",
+      "800-541-6652 (Blue Shield's line)",
+      "800-677-6669: 67% (12/2 check)",
+      "Health Prime: switch"
+     ]
+    },
+    {
+     "payer": "Wellcare",
+     "cells": [
+      "15 claims, 0%",
+      "866-334-6876",
+      "877-389-9457: 89%",
+      "Health Prime: replace"
+     ]
+    },
+    {
+     "payer": "First Health",
+     "cells": [
+      "6 claims, 0%",
+      "800-937-6824",
+      "800-226-5116: 83%",
+      "Health Prime: replace"
+     ]
+    },
+    {
+     "payer": "Aetna Medicare",
+     "cells": [
+      "4 claims, 0%",
+      "888-702-3862",
+      "800-624-0756: 95%",
+      "Health Prime: replace"
+     ]
+    },
+    {
+     "payer": "Tricare West",
+     "cells": [
+      "24 claims, 8%",
+      "844-866-9378: 0 of 20",
+      "888-874-9378: 9 of 20 (4 weeks)",
+      "Health Prime: replace"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "_doc": "Standing Health Prime settings. Change these only when Health Prime or the user changes the decision. See references/config.md.",
+  "exclude_payers": [
+    ["Angeles IPA", "angeles\\s*-?\\s*ipa|synermed"],
+    ["LA Care", "l\\.?\\s?a\\.?\\s?care"],
+    ["Preferred IPA", "preferred ipa"],
+    ["Illinois Dept of Public Aid", "illinois dept of public aid"],
+    ["Tristate Benefit Solutions", "tri-?state benefit"]
+  ],
+  "excluded_groups_in_deck": ["Angeles IPA", "Preferred IPA", "LA Care"],
+  "swaps": [
+    {"old": "8887023862", "new": "8006240756", "label": "Aetna Medicare", "assumed_rate": 0.95},
+    {"old": "8009376824", "new": "8002265116", "label": "First Health", "assumed_rate": 0.83},
+    {"old": "8003448858", "new": "8002446224", "label": "Cigna PPO", "assumed_rate": null},
+    {"old": "8663346876", "new": "8773899457", "label": "Wellcare", "assumed_rate": null}
+  ],
+  "always_flagged_numbers": ["8888888888", "8448669378"],
+  "number_issues": {
+    "8662869949": "dead line", "8007582851": "dead line", "8002574692": "dead line", "8662111777": "dead line",
+    "8009605479": "dead line", "3073326805": "dead line", "8005526550": "dead line", "8006683813": "wrong number",
+    "8882351299": "wrong number", "8009035263": "wrong number", "8668173813": "wrong number",
+    "1800333222": "not a valid phone number", "1877532377": "not a valid phone number", "0966339098": "not a valid phone number",
+    "8009376824": "wrong number", "8887023862": "dead line", "8002886921": "dead line", "8448669378": "dead line",
+    "3102755200": "wrong number", "7138216442": "dead line", "8888888888": "placeholder"
+  },
+  "deck_min_claims": 75,
+  "summary_min_group_claims": 40
+}

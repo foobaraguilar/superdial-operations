@@ -1,5 +1,5 @@
 <!doctype html><html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@@TITLE@@</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>@@TITLE@@</title>
 <style>
 @@BASE_CSS@@
 * {
@@ -476,50 +476,81 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto;ba
 #turnWindow{max-width:min(80vw,420px)}
 @media(max-width:770px){#bars button,.bot-report .qrow{grid-template-columns:1fr;gap:6px}.tree details{margin-left:0;padding-left:5px}.tabs{font-size:14px}.stat{min-width:0}}
 
+/* Use the report's header, navigation and full-width chart. */
+html{scroll-padding-top:1rem}
+body{background:#edf0f6;color:#172440}
+main.bot-report{max-width:76rem;min-height:100vh;padding:clamp(18px,3vw,48px);color:#171717;font:15px/1.45 Helvetica,Arial,sans-serif}
+main.bot-report:has(#sankey:not([hidden])){max-width:99rem}
+.bot-report header h1{color:#1b2a4e;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;line-height:1.15;letter-spacing:normal;margin:0 0 .3rem}
+.bot-report header p.scope{font-size:15px;line-height:1.45;color:#555;margin:.35rem 0 .65rem;max-width:none}
+.bot-report h2{font-size:1.35rem;font-weight:700;line-height:1.15;letter-spacing:normal;color:#1b2a4e;margin:1.15rem 0 .5rem}
+.bot-report h3{font-size:1.04rem;color:#1b2a4e;margin:.8rem 0 .3rem}
+.bot-report p{margin:.35rem 0 .65rem}
+a{color:#1b4b87;text-underline-offset:3px}
+button,select,input{font:inherit}
+button,select,input[type=search]{border:1px solid #aab4c4;border-radius:5px;background:white;padding:7px 9px;color:#1b2a4e}
+button:hover,a:hover{text-decoration:underline}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #3866ab;outline-offset:2px}
+nav.tabs{display:flex;gap:1.1rem;border-bottom:1px solid #d1d8e3;margin:.95rem 0;flex-wrap:wrap;font-size:15px;line-height:1.45}
+nav.tabs a{padding:.48rem 0;color:#586377;text-decoration:none;font-weight:400;border-bottom:none}
+nav.tabs a[aria-current]{border-bottom:3px solid #1b2a4e;color:#1b2a4e;font-weight:bold}
+nav.tabs a:hover{text-decoration:underline}
+main.bot-report>section{scroll-margin-top:20rem}
+#turnScope{max-width:none;color:#171717;font:inherit}
+.note,.bot-report .note{color:#536074;font-size:.88rem}
+#sankey .flow-controls{display:flex;gap:1rem;margin:.8rem 0;flex-wrap:wrap}
+#sankey .flow-controls label{display:flex;flex-direction:column;gap:.25rem;font-size:.83rem;font-weight:bold;color:#4d596a;min-width:0;max-width:100%}
+#sankey .flow-controls select{font-size:.95rem;max-width:100%;font-weight:400;height:auto;min-height:35px;line-height:normal;padding:7px 9px}
+#turnWindow{width:16.75rem}#turnFilter{width:16.5rem}#failureFilter{width:15.25rem}
+#turnCount{font-variant-numeric:tabular-nums}
+#sankey .flow-figure{margin:.6rem 0 1rem;border:1px solid #d4dce7;border-radius:7px;overflow:hidden}
+.flow-scroll{overflow-x:auto;background:white}
+.flow-figure #turnCanvas{display:block;width:100%;min-width:1060px;height:auto}
+.flow-figure #turnCaption{padding:.55rem .85rem;background:#f2f4f8;color:#48576b;font-size:.87rem;min-height:0}
+#turnDetail{border-top:1px solid #d4dce7;margin-top:.85rem;padding-top:.3rem}
+#turnDetail .turnWalk h3{margin:0 0 .35rem}
+.subnav{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin:.75rem 0 1rem}
+#turnDetail .turnWalk li{min-width:0}
+@media(max-width:760px){nav.tabs{gap:.25rem 1.05rem}#sankey .flow-controls{gap:.6rem}#sankey .flow-controls label{flex:1 1 14rem}#sankey .flow-controls select{width:100%}}
+@media print{.flow-figure #turnCanvas{min-width:0}.flow-controls,.subnav,nav.tabs{display:none!important}main.bot-report{padding:0}}
+
 </style>
 </head>
 <body>
 <main class="bot-report">
-<header>
-<div class="period" id="period"></div>
-<h1 id="title"></h1>
-<p class="scope" id="subtitle"></p>
-<div class="stats" id="stats"></div>
-</header>
-<nav class="tabs" aria-label="Review sections"><a href="#sankey">Failure Sankey</a><a href="#evidence">Script &amp; transcript evidence</a><a href="#failures">Failures</a><a href="#path">Script walkthrough</a><a href="#inputs">Input fields</a><a href="#schema">Question schema</a><a href="#weekly">Retries &amp; activity</a><a href="#fixes">Changes to test</a></nav>
+<header><h1 id="title"></h1><p class="scope"><span id="period"></span> · <span id="subtitle"></span></p></header>
+<nav class="tabs" aria-label="Review sections"><a href="#sankey" aria-current="page">Failure Sankey</a><a href="#evidence">Script &amp; transcript evidence</a><a href="#failures">Failures</a><a href="#path">Script walkthrough</a><a href="#inputs">Input fields</a><a href="#schema">Question schema</a></nav>
 <section id="sankey">
-  <div class="studyHeading"><h2>From call inputs to failure flags</h2>
-    <label>Coverage<select id="turnWindow"></select></label></div>
-  <div id="turnInsight" class="turnInsight"></div>
-  <p id="turnScope" class="lead"></p>
-  <div class="tools turnFilters">
-    <label>Input<select id="inputFilter"></select></label>
-    <label>Bot turn<select id="turnFilter"></select></label>
-    <label>Recorded failure<select id="failureFilter"></select></label>
-    <label>Attempt<select id="ordinalFilter"></select></label>
-    <button type="button" id="clearTurns">Reset</button>
-  </div>
-  <p id="turnCount" class="small"></p>
-  <div class="turnGraph">
-    <canvas id="turnCanvas" aria-label="Call inputs, bot turn, payer reply and recorded failure. The same paths and counts are available in the path menu and table below."></canvas>
-  </div>
-  <p id="turnCaption" class="small" aria-live="polite"></p>
-  <details class="turnCounts"><summary id="flagSummary"></summary><p class="small">A failed attempt can have several flags. The Sankey counts each attempt once.</p><div class="table-wrap" id="flagTable"></div></details>
-  <div class="tools turnSelection">
-    <label>Inspect a path<select id="turnPath"></select></label>
-    <label>Example attempt<select id="turnCase"></select></label>
-  </div>
-  <div class="tools"><button id="openTurnGroup"></button><button id="saveGraph">Download diagram (PNG)</button></div><div id="turnDetail" aria-live="polite"></div>
-  <details class="turnCounts"><summary>Show all matching paths and counts</summary>
-    <div class="table-wrap" id="turnTable"></div>
-  </details>
-  <details class="turnCounts"><summary>How these exchanges were selected</summary>
-    <p id="turnMethod"></p>
-  </details>
+<h2>From call inputs to failure flags</h2>
+<p id="turnScope"></p>
+<div class="flow-controls">
+  <label>Evidence coverage<select id="turnWindow"></select></label>
+  <label>Bot turn<select id="turnFilter"></select></label>
+  <label>Filter by recorded flag<select id="failureFilter"></select></label>
+</div>
+<p class="note flow-results" id="turnCount" aria-live="polite"></p>
+<figure class="flow-figure"><div class="flow-scroll">
+<canvas class="flow-canvas" id="turnCanvas" width="1450" height="800" role="img" aria-label="Inputs, bot turn, payer or phone system reply and recorded failure flags. The path selector and table below give the counts and evidence."></canvas>
+</div><figcaption id="turnCaption" aria-live="polite"></figcaption></figure>
+<details class="turnCounts"><summary id="flagSummary"></summary><p class="note">Each attempt counts once on the chart. The table includes every flag recorded on that attempt.</p><div class="table-wrap" id="flagTable"></div></details>
+<div class="tools turnSelection">
+  <label>Inspect a path<select id="turnPath"></select></label>
+  <label>Example attempt<select id="turnCase"></select></label>
+  <button type="button" id="clearTurns">Clear selection</button>
+</div>
+<details class="turnCounts"><summary>Filter by input or attempt</summary><div class="tools">
+  <label>Input<select id="inputFilter"></select></label>
+  <label>Attempt<select id="ordinalFilter"></select></label>
+</div></details>
+<p class="note" id="turnInsight"></p>
+<div class="tools"><button id="openTurnGroup"></button><button id="saveOverview">Download overview (PNG)</button><button id="saveGraph">Download diagram (PNG)</button></div>
+<div id="turnDetail" aria-live="polite"></div>
+<details class="turnCounts"><summary>Show all matching paths and counts</summary><div class="table-wrap" id="turnTable"></div></details>
+<details class="turnCounts"><summary>How attempts were assigned to paths</summary><p id="turnMethod"></p><p>When a failure has several flags, the chart groups it under Multiple flags. Use the recorded flag filter to include matches from any group. The attempt inspector also shows the single failure category assigned in the weekly analysis.</p></details>
 </section>
 
 <section id="weekly" hidden>
-<h2>Retries and model activity</h2>
+<div class="subnav"><a href="#failures">← All failures</a><a href="#fixes">Changes to test</a></div><h2>Retries and model activity</h2>
 <p class="lead" id="flowintro"></p>
 <div class="tools">
 <label>Flow<select id="mode"></select></label>
@@ -531,6 +562,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto;ba
 <div id="flowtable" class="table-wrap"></div></details>
 </section>
 <section hidden id="failures">
+<div class="stats" id="stats"></div>
+<p class="note">Bot completion is the share of all bot attempts graded complete, including ungraded attempts in the denominator.</p>
+<div class="subnav"><a href="#weekly">Retries &amp; activity</a><a href="#fixes">Changes to test</a></div>
 <h2>Why bots stopped</h2><p id="flagNote"></p><div class="tools" id="flagButtons"></div><h3>All failed bot attempts</h3>
 <p class="lead">Search a call, select a failure reason or open a path from the diagram. Select an attempt to inspect its evidence.</p>
 <div class="tools">
@@ -593,7 +627,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto;ba
 <div class="tools"><button id="copySchema">Copy JSON</button><button id="saveSchema">Download JSON</button><span class="small" id="copied"></span></div><pre id="schemaJson"></pre></details>
 </section>
 <section hidden id="fixes">
-<h2>Changes to test</h2>
+<div class="subnav"><a href="#failures">← All failures</a><a href="#weekly">Retries &amp; activity</a></div><h2>Changes to test</h2>
 <p class="lead" id="gainlead"></p>
 <div id="gain" class="table-wrap"></div>
 <div id="gaintotal" class="panel evidence"></div>
@@ -622,7 +656,7 @@ function showSection() {
   const id = location.hash.slice(1);
   const active = id === "attempts" ? "failures" : pages.includes(id) ? id : "sankey";
   for (const p of pages) el(p).hidden = p !== active;
-  document.querySelectorAll(".tabs a").forEach((a) => a.hash === "#" + active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.querySelectorAll(".tabs a").forEach((a) => a.hash === "#" + (["weekly","fixes"].includes(active) ? "failures" : active) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   if (active === "failures") drawAttempts();
 }
 window.addEventListener("hashchange", showSection);
@@ -634,6 +668,7 @@ write("period", d.week);
 write("title", d.title);
 write("subtitle", d.subtitle);
 el("stats").innerHTML = [[pct(c.passed, c.total), "Bot completion · " + amount(c.passed) + " of " + amount(c.total) + " attempts"], [amount(c.failed), "Failed attempts"], [amount(retries.length), "Failed again · " + amount(c.retried) + " second attempts"], [pct(retries.length, c.retried), "Failure rate on those retries"]].map(([n, s]) => '<div class="stat"><strong>' + esc(n) + "</strong><span>" + esc(s) + "</span></div>").join("");
+el("sources").hidden=!d.sources.length;
 el("sources").innerHTML = "Sources " + d.sources.map((s) => '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>").join(" · ");
 listOpts(el("mode"), [["repeat", "First failure → second failure"], ["activity", "Model activity → recorded failure"]]);
 listOpts(el("reason"), [["", "All failure reasons"], ...Object.entries(d.grades)]);
@@ -789,24 +824,77 @@ function drawAttempts() {
   el("prev").disabled = !page;
   el("next").disabled = page + 1 >= totalPages;
 }
-const detailsByKey = new Map(d.dialogues.map(row => [key(row), row]));
+// The input is already reconciled by call and stored attempt. These are views of the same ledger.
+const config=d.sankey || {};
+const detailsByKey=new Map(d.dialogues.map(row=>[key(row),row]));
 const studyRows=all.map(a=>({...a,flow:a.exchange?.path||['Input unavailable','No paired bot turn','No paired reply',grade(a)]}));
-const studies = [
-  {
-    label: 'Reviewed conversations',
-    cases: d.dialogues,
-    ...d.reviewScope
-  },
-  {
-    label: 'All paired exchanges',
-    cases: all.filter(row => row.exchange?.paired).map(row => ({...row, flow: row.exchange.path})),
-    ...d.pairedScope
-  },
-  {label:'All failed attempts',cases:studyRows,...d.allScope},
-  ...(d.extraStudies||[])
+const pairedRows=studyRows.filter(a=>a.exchange?.paired);
+const matchedRows=pairedRows.filter(a=>a.exchange.matched);
+const studies=[
+ {...d.reviewScope,label:'Reviewed conversations',transcript:true,cases:d.dialogues},
+ {...d.pairedScope,label:'All paired records',cases:pairedRows},
+ {...d.allScope,label:'All failed attempts',cases:studyRows},
+ ...(d.extraStudies||[])
 ];
-if(d.traceScope)studies.push({label:'Verified field uses',cases:all.filter(a=>a.fieldFlow).map(a=>({...a,flow:a.fieldFlow})),fieldStudy:true,...d.traceScope});
-listOpts(el('turnWindow'),studies.map((study,i)=>[String(i), study.label+' ('+amount(study.cases.length)+')']).filter(([index])=>index==='2'||studies[+index].cases.length));
+if(d.traceScope)studies.push({...d.traceScope,label:'Verified field uses',fieldStudy:true,
+ cases:all.filter(a=>a.fieldFlow).map(a=>({...a,flow:a.fieldFlow}))});
+const matchedIndex=studies.length;
+studies.push({...d.pairedScope,label:'Matched payer exchanges',cases:matchedRows,
+ method:[d.pairedScope.method,config.matchRule].filter(Boolean).join(' ')});
+const defaultStudy=matchedRows.length?matchedIndex:pairedRows.length?1:d.dialogues.length?0:2;
+const studyOrder=[defaultStudy,matchedIndex,1,2,0,...studies.map((_,i)=>i).slice(3)];
+listOpts(el('turnWindow'),[...new Set(studyOrder)].filter(i=>i===2||studies[i].cases.length)
+ .map(i=>[String(i),studies[i].label+' ('+amount(studies[i].cases.length)+')']));
+const caseFlags=a=>byKey.get(key(a))?.flags;
+const standardFlags=['AI refusal','Incorrect inputs','Incorrect department','Abrupt hang-up','Office closed','Bot did not respond'];
+const singleCounts=new Map();
+for(const a of all)if(a.flags?.length===1)singleCounts.set(a.flags[0],(singleCounts.get(a.flags[0])||0)+1);
+const ranked=[...singleCounts.keys()].sort((a,b)=>singleCounts.get(b)-singleCounts.get(a)||a.localeCompare(b));
+const mainFlags=config.flagOrder||[...new Set([...standardFlags.filter(f=>singleCounts.has(f)),...ranked])].slice(0,6);
+const shortFlag=f=>f==='Incorrect department'?'Wrong department':f;
+function groupFlag(a){
+ const flags=caseFlags(a);
+ if(!flags)return 'Flags unavailable';
+ if(!flags.length)return 'No tracked blocker';
+ if(flags.length>1)return 'Multiple flags';
+ return mainFlags.includes(flags[0])?shortFlag(flags[0]):'Other single flag';
+}
+function chartRow(a,study){
+ if(study.supplement)return a;
+ const [input,bot,reply,assignedGrade]=a.flow;
+ return {...a,assignedGrade,flow:[input,bot,reply,groupFlag(a)]};
+}
+function displayFlag(a,filter){
+ if(!filter)return true;
+ const list=caseFlags(a);
+ if(filter==='__unknown')return !list;
+ if(!list)return false;
+ if(filter==='__none')return !list.length;
+ if(filter==='__several')return list.length>1;
+ return list.includes(filter);
+}
+const preferredOrder=[
+ config.inputOrder||[],
+ config.botOrder||['Identified itself as virtual','Discloses automation','ID or verification','Stated purpose','Asked a question'],
+ config.replyOrder||['Refused AI / requested human','Human caller requested','Lookup failed','Lookup rejected','Redirected the call','Redirect or wrong line','Office closed','Hold or prompt issue','Prompt issue or hold'],
+ [...mainFlags.map(shortFlag),'Multiple flags','Other single flag','No tracked blocker','Flags unavailable']
+];
+function summaryText(index){
+ const study=studies[index];
+ if(study.supplement)return study.intro+' This sample is separate from the reporting week.';
+ if(!c.failed)return 'No failed attempts in this reporting window.';
+ const prefix='Of '+amount(c.failed)+' failed attempts, '+amount(pairedRows.length)+' had '+(config.pairedDescription||'paired bot and payer turns')+'. ';
+ if(index===matchedIndex)return prefix+'The default view shows the '+amount(matchedRows.length)+' with '+(config.matchedDescription||'a refusal, failed lookup, redirection, closure, hold or prompt issue')+'.';
+ if(index===1)return prefix+(config.coverageNote||'This view includes pairs without a matched blocker.');
+ if(index===2)return prefix+(config.coverageNote||'Missing turns remain visible as unavailable.');
+ return study.intro||prefix;
+}
+function explanation(study){
+ if(study.fieldStudy)return 'Follow each supplied identifier through a bot action and the next payer reply to the recorded failure flags. Wider bands represent more failed attempts.';
+ const input=study.transcript||study.supplement?'available input context':config.inputDescription||'call inputs';
+ return 'Follow the '+input+' through a recorded bot turn and payer response to the failure flags in Hex. Wider bands represent more failed attempts.';
+}
+
 function viewDetails(row) {
   openSection('sankey');
   viewer = showTurnStudy(0, row);
@@ -1146,6 +1234,10 @@ const gain = (n) => "+" + (100 * n / c.total).toFixed(2) + " pts";
 write("gainlead", "At the same weekly volume, " + Math.ceil(c.total / 10) + " additional bot completions would add at least 10 percentage points. "+d.gainNote+"");
 el("gain").innerHTML = table(["Problem", "Change to test", "Failed attempts", "Failed retries", "Extra completions", "Rate gain"], d.improvements.map((z) => [esc(z.problem), esc(z.action), z.failed, z.retry, z.wins, gain(z.wins)]).concat([["<b>Total</b>", "Distinct candidate attempts", pools, retryPools, wins, gain(wins)]]), [2, 3, 4, 5]);
 write("gaintotal", "If " + wins + " of " + pools + " distinct candidate failures became completions, the weekly rate would rise from " + pct(c.passed, c.total) + " to " + pct(c.passed + wins, c.total) + " (" + gain(wins) + "). These are recovery assumptions. Actual gains require a measured pilot.");
+if(!d.improvements.length){
+  write('gainlead','No recovery assumptions were supplied for this cohort.');
+  el('gain').hidden=el('gaintotal').hidden=true;
+}
 function showTurnStudy(studyIndex, target) {
 const turnStudy = studies[studyIndex];
 el('ordinalFilter').value='';
@@ -1153,21 +1245,25 @@ el('turnFilter').value='';
 el('failureFilter').value='';
 el('turnWindow').value = String(studyIndex);
 write('period', d.week);
-write('turnInsight',turnStudy.insight);
+write('turnInsight',turnStudy.insight||'');
 const ordinals = [...new Set(turnStudy.cases.map(item => item.att))].sort((a,b)=>a-b);
 listOpts(el('ordinalFilter'), [['','All attempts'], ...(turnStudy.supplement?[]:[['retry','Failed retries after attempt 1']]), ...ordinals.map(n => [String(n), 'Attempt ' + n])]);
-const turnExamples = turnStudy.cases;
+const turnExamples = turnStudy.cases.map(row=>chartRow(row,turnStudy));
 const turnCanvas = el('turnCanvas');
-const columnNames = [turnStudy.column||'Input context', 'Bot turn', 'Payer or phone system', 'Recorded failure'];
-const flowColumns = columnNames.map((title, column) => {
-  const names = [...new Set(turnExamples.map(example => example.flow[column]))];
-  return {title, labels: Object.fromEntries(names.map(name => [name, name]))};
+const columnNames=[turnStudy.column||config.inputLabel||'Input context','Bot turn','Payer or phone system',turnStudy.supplement?'Recorded failure':'Recorded failure flags'];
+const flowColumns=columnNames.map((title,i)=>{
+ const names=[...new Set(turnExamples.map(a=>a.flow[i]))];
+ const order=preferredOrder[i];
+ function rank(x){return order.includes(x)?order.indexOf(x):order.length}
+ if(!turnStudy.transcript)names.sort((a,b)=>rank(a)-rank(b));
+ return {title,labels:Object.fromEntries(names.map(name=>[name,name]))};
 });
-const flowColors = Object.fromEntries(Object.keys(flowColumns[2].labels).map((label, i) =>
-  [label, ['#466eaf','#ad653c','#228172','#9566a0','#487d92','#986577','#737b8d','#82764c'][i % 8]]));
-const flowWidth = 1450;
-const flowHeight = Math.max(510, 212 + 79 * Math.max(...flowColumns.map(c => Object.keys(c.labels).length)));
-const flowStageXs = [18,367,739,1110];
+const flowColors=Object.fromEntries(Object.keys(flowColumns[2].labels).map((label,i)=>[label,['#476eac','#b26335','#207968','#796698','#667e8e','#a1a8b3','#846277'][i%7]]));
+Object.assign(flowColors,{'Refused AI / requested human':'#476eac','Lookup failed':'#b26335','Redirected the call':'#207968','Hold or prompt issue':'#796698','Human caller requested':'#476eac','Lookup rejected':'#b26335','Redirect or wrong line':'#207968','Prompt issue or hold':'#796698','Office closed':'#9b6541','Other payer wording':'#667e8e','Payment or appeal':'#578692','No paired payer log':'#a1a8b3','No paired reply':'#a1a8b3'});
+const flowWidth=1450;
+const flowHeight=Math.max(turnStudy.transcript&&turnExamples.length<5 ? 550 : 800, 200+75*Math.max(...flowColumns.map(c=>Object.keys(c.labels).length)));
+const longOutcome=Object.keys(flowColumns[3].labels).some(s=>s.length>23);
+const flowStageXs=turnStudy.supplement||longOutcome?[20,390,770,1110]:[20,401,794,1190];
 const flowBar = 12;
 const flowRank = flowColumns.map(c => new Map(Object.keys(c.labels).map((label, position) => [label, position])));
 const turnScale = Math.min(2, window.devicePixelRatio || 1);
@@ -1188,7 +1284,7 @@ function flowGeometry(routes){
    const local=routes.filter(r=>r.keys[s]===key);
    return {key,s,label:col.labels[key],n:local.reduce((n,r)=>n+r.ids.length,0),routes:local,x:flowStageXs[s]};
  }).filter(n=>n.n));
- const minSlot=39,gap=33,bandGap=Math.min(5,220/Math.max(1,routes.length-1));
+ const minSlot=39,gap=33,bandGap=Math.min(5,105/Math.max(1,routes.length-1));
  const nodeHeight=(n,unit)=>n.n*unit+(n.routes.length-1)*bandGap;
  const used=(nodes,unit)=>nodes.reduce((a,n)=>a+Math.max(minSlot,nodeHeight(n,unit)),0)+Math.max(0,nodes.length-1)*gap;
  let lo=0,hi=space/Math.max(total,1);
@@ -1234,8 +1330,8 @@ function flowPaint(ctx,model,selection=null,hover=null){
   ctx.textAlign='left';ctx.textBaseline='middle';
   if(n.s===3){
    ctx.font='bold 16px Arial, sans-serif';ctx.fillStyle=active?'#152c49':'#718095';
-   ctx.fillText(n.label,tx,cy-11);
-   const labelWidth=ctx.measureText(n.label).width;
+   ctx.fillText(n.label,tx,cy-11,flowWidth-tx-12);
+   const labelWidth=Math.min(flowWidth-tx-12,ctx.measureText(n.label).width);
    ctx.font='16px Arial, sans-serif';ctx.fillStyle=active?'#374c64':'#718095';
    const value=flowValue(n.n,model.total);
    ctx.fillText(value,tx,cy+11);
@@ -1243,9 +1339,9 @@ function flowPaint(ctx,model,selection=null,hover=null){
    continue;
   }
   ctx.font='bold 15px Arial, sans-serif';
-  const text=n.label+'  '+n.n.toLocaleString('en-US'),w=ctx.measureText(text).width;
+  const text=n.label+'  '+n.n.toLocaleString('en-US'),w=Math.min(flowStageXs[n.s+1]-tx-12,ctx.measureText(text).width);
   ctx.fillStyle='rgba(255,255,255,.94)';ctx.fillRect(tx-4,cy-11,w+8,22);
-  ctx.fillStyle=active?'#152c49':'#718095';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(text,tx,cy+.4);
+  ctx.fillStyle=active?'#152c49':'#718095';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(text,tx,cy+.4,w);
   n.labelBox=[tx-4,cy-11,w+8,22];
  }
  ctx.restore();
@@ -1278,10 +1374,16 @@ function filterOptions(column, label) {
 }
 listOpts(el('inputFilter'), filterOptions(0, 'All inputs'));
 listOpts(el('turnFilter'), filterOptions(1, 'All bot turns'));
-listOpts(el('failureFilter'), filterOptions(3, 'All recorded failures'));
-write('turnScope', turnStudy.intro);
-write('turnMethod', turnStudy.method);
-
+const flagOptions=countsByFlag(turnExamples.map(a=>byKey.get(key(a))).filter(Boolean)).filter(([name])=>!['Multiple flags','No tracked flag','No flag record'].includes(name));
+const filterItems=flagOptions.map(([name,rows])=>[name,name+' ('+amount(rows.length)+')']);
+if(turnExamples.some(a=>caseFlags(a)?.length>1))filterItems.push(['__several','Multiple flags']);
+if(!turnStudy.supplement && turnExamples.some(a=>!caseFlags(a)))filterItems.push(['__unknown','Flags unavailable']);
+if(turnExamples.some(a=>caseFlags(a)?.length===0))filterItems.push(['__none','No tracked blocker']);
+listOpts(el('failureFilter'),[['','All recorded flags'],...(turnStudy.supplement?[]:filterItems)]);
+el('failureFilter').disabled=!!turnStudy.supplement;
+if(turnStudy.supplement)listOpts(el('failureFilter'),[['','Flags unavailable for sample']]);
+write('turnScope',explanation(turnStudy));
+write('turnMethod',turnStudy.method||'');
 function paintTurnChart(hover = null) {
   flowPaint(turnCtx, diagram, focusedRoute, hover);
   const selection = hover || focusedRoute;
@@ -1320,7 +1422,7 @@ function inspectExchange() {
     step('Inputs and schema', example.inputLabel, example.schema),
     step('Bot turn', bot.position, bot.text),
     step(payer.speaker + ' reply', payer.position, payer.text),
-    step('Recorded failure', example.flow[3], example.record),
+    step('Recorded failure', example.assignedGrade||example.flow[3], example.record),
     '</ol>',
     '<div class="analysis"><p><b>What happened</b> ' + esc(example.finding) + '</p><p><b>What to check</b> ' +
       esc(example.test) + '</p>' + (example.openCount ? '<p class="small">The last recorded check showed ' + esc(example.openCount) + ' open questions without naming them. The reason for the grade is unresolved.</p>' : '') + '</div>',
@@ -1375,6 +1477,7 @@ function setTurnFocus(selection) {
   listOpts(el('turnCase'), currentExamples.map((a, idx) =>
     [String(idx), (idx + 1) + ' / ' + currentExamples.length + ' · ' + (a.title || ((a.day||'') + ' · ' + a.call)) + ' · attempt ' + a.att]));
   el('turnCase').disabled = !currentExamples.length;
+  el('clearTurns').disabled=!selection&&!['inputFilter','turnFilter','failureFilter','ordinalFilter'].some(id=>el(id).value);
   el('openTurnGroup').disabled = !currentExamples.length;
   el('openTurnGroup').textContent = 'Inspect ' + amount(currentExamples.length) + ' in the attempt list';
   el('openTurnGroup').onclick = () => {
@@ -1392,20 +1495,25 @@ function setTurnFocus(selection) {
 
 function rebuildTurns() {
   const turn = el('turnFilter').value, failure = el('failureFilter').value, ordinal = el('ordinalFilter').value;
-  const groups = new Map();
+  const groups = new Map(), turnTotals=new Map();
   turnExamples.forEach((example, index) => {
     const keys = example.flow;
     if (el('inputFilter').value && keys[0]!==el('inputFilter').value) return;
-    if (turn && keys[1] !== turn || failure && keys[3] !== failure) return;
+    if(!displayFlag(example,failure))return;
     if (ordinal === 'retry' ? !byKey.get(key(example))?.retry : ordinal && String(example.att) !== ordinal) return;
+    turnTotals.set(keys[1],1+(turnTotals.get(keys[1])||0));
+    if(turn && keys[1]!==turn)return;
     const id = JSON.stringify(keys);
     if (!groups.has(id)) groups.set(id, {id, keys, ids:[], ys:[]});
     groups.get(id).ids.push(index);
   });
+  const nTurns=[...turnTotals.values()].reduce((s,n)=>s+n,0);
+  const choices=Object.keys(flowColumns[1].labels).filter(name=>turnTotals.has(name)||name===turn);
+  listOpts(el('turnFilter'),[['','All bot turns ('+amount(nTurns)+')'],...choices.map(name=>[name,name+' ('+amount(turnTotals.get(name)||0)+')'])]);
+  el('turnFilter').value=turn;
   diagram = flowGeometry([...groups.values()]);
   const ncalls = new Set(diagram.routes.flatMap(route => route.ids.map(i => turnExamples[i].call))).size;
-  write('turnCount', amount(diagram.total) + ' of ' + amount(turnExamples.length) + ' attempts · ' + amount(ncalls) +
-    ' distinct calls · Counts and percentages apply to this selection.');
+  write('turnCount',amount(diagram.total)+(diagram.total===1?' attempt':' attempts')+' across '+amount(ncalls)+(ncalls===1?' call':' calls')+' displayed. '+summaryText(studyIndex));
   el('turnTable').innerHTML = table([...columnNames, 'Attempts', 'Share'],
     diagram.routes.map(route => [...route.keys.map(esc), route.ids.length, flowShare(route.ids.length, diagram.total)]), [4,5]);
   setTurnFocus(null);
@@ -1443,9 +1551,72 @@ if (target) {
 }
 return {get diagram(){return diagram}, turnExamples, getExamples:()=>currentExamples, setTurnFocus, rebuildTurns, resetTurnFilters, inspectExchange, flowHeight, turnAtPointer};
 }
-let viewer = showTurnStudy(d.traceScope && studies.at(-1).cases.length ? studies.length-1 : d.dialogues.length ? 0 : studies[1].cases.length ? 1 : 2);
+let viewer=showTurnStudy(defaultStudy);
 el('turnWindow').onchange = () => { viewer = showTurnStudy(Number(el('turnWindow').value)); };
 
 rebuild();
 showSection();
+// Print the current, filtered chart with its scope, labels and report header.
+function reportOverview(){
+ const width=1140,left=33,inner=width-2*left;
+ const canvas=document.createElement('canvas');
+ canvas.width=width*2;
+ const ctx=canvas.getContext('2d');
+ const navy='#1b2a4e', muted='#536074';
+ function font(size,bold=false){ctx.font=(bold?'bold ':'')+size+'px Helvetica, Arial, sans-serif'}
+ function words(s,size){
+   font(size);
+   const lines=[];
+   for(const word of s.split(/\s+/)){
+     if(!lines.length||ctx.measureText(lines.at(-1)+' '+word).width>inner-1)lines.push(word);
+     else lines[lines.length-1]+=' '+word;
+   }
+   return lines;
+ }
+ const scope=words(el('turnScope').textContent,15),note=words(el('turnCount').textContent,14);
+ const h=viewer.flowHeight*(inner-2)/1450;
+ const filtersY=219+22*(scope.length-1)+34;
+ const chartY=filtersY+82+note.length*20;
+ const caption=words('Each attempt appears once. “Multiple flags” means the attempt had more than one recorded flag. Colors follow the payer reply.',13);
+ canvas.height=2*Math.ceil(chartY+h+24+caption.length*19+20);
+ ctx.scale(2,2);
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,width,canvas.height/2);
+ function label(value,x,y,size,color,bold=false,max=inner){
+   font(size,bold);ctx.fillStyle=color;ctx.fillText(value,x,y,max);
+   return ctx.measureText(value).width;
+ }
+ label(el('title').textContent,left,64,38.4,navy,true);
+ label(el('period').textContent+' · '+el('subtitle').textContent,left,95,15,'#555');
+ ctx.fillStyle='#d1d8e3';ctx.fillRect(left,155,inner,1);
+ let x=left;
+ const labels=['Failure Sankey','Script & transcript evidence','Failures','Script walkthrough','Input fields','Question schema'];
+ labels.forEach((s,i)=>{
+   const w=label(s,x,139,15,i?'#586377':navy,!i);
+   if(!i){ctx.fillStyle=navy;ctx.fillRect(x,152,w,3)}
+   x+=w+18;
+ });
+ label('From call inputs to failure flags',left,194,21.6,navy,true);
+ scope.forEach((s,i)=>label(s,left,224+22*i,15,'#171717'));
+ x=left;
+ for(const [id,title,w] of [['turnWindow','Evidence coverage',268],['turnFilter','Bot turn',264],['failureFilter','Filter by recorded flag',244]]){
+    const field=el(id);
+    const value=Array.from(field.children).find(item=>item.value===field.value)?.label||'';
+    label(title,x,filtersY,13.3,'#4d596a',true);
+    ctx.strokeStyle='#aab4c4';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x+.5,filtersY+10.5,w-1,34,5);ctx.stroke();
+    label(value,x+12,filtersY+33,15.2,navy,false,w-33);
+    ctx.strokeStyle=navy;ctx.beginPath();ctx.moveTo(x+w-14,filtersY+26);ctx.lineTo(x+w-10.5,filtersY+29);ctx.lineTo(x+w-7,filtersY+26);ctx.stroke();
+    x+=w+16;
+ }
+ note.forEach((s,i)=>label(s,left,filtersY+72+i*20,14,muted));
+ const end=chartY+1+h;
+ ctx.drawImage(el('turnCanvas'),0,0,el('turnCanvas').width,el('turnCanvas').height,left+1,chartY+1,inner-2,h);
+ ctx.fillStyle='#f2f4f8';ctx.fillRect(left+1,end,inner-2,caption.length*19+15);
+ caption.forEach((s,i)=>label(s,left+13,end+21+i*19,13,muted,false,inner-26));
+ ctx.strokeStyle='#d4dce7';ctx.beginPath();ctx.roundRect(left+.5,chartY+.5,inner-1,h+16+caption.length*19,7);ctx.stroke();
+ return canvas;
+}
+el('saveOverview').onclick=()=>{
+ const a=document.createElement('a');a.download='bot-failure-overview.png';a.href=reportOverview().toDataURL('image/png');a.click();
+};
+
 </script></body></html>

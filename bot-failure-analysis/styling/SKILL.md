@@ -1,15 +1,24 @@
 ---
 name: styling
-description: Style a bot failure analysis report using the SuperDial Customer Health Dashboard's weekly success plan as the visual reference.
+description: Format a bot failure report with the approved six tabs, three filters and four-column interactive Sankey. Use with bot-failure-analysis.
 ---
 
-# Style a bot completion report
+# Failure Sankey layout
 
-Use the [report stylesheet](report.css) and wrap the report in `<main class="bot-report">`. The visual reference is **Hex → Customer Health Dashboard → Weekly Success Plan**.
+Use the [HTML template](../assets/report.html) and [stylesheet](report.css) through the [renderer](../scripts/render_report.py). The data supplies labels and counts. Preserve the same first screen whenever the customer or week changes.
 
-1. **Title and scope.** Use a navy heading such as `Customer | Bot completion | Week of …`. Under it, state the UTC dates and the completion definition. For the reference dashboard, bot completion is the share of completed calls whose terminal attempt was a bot Success or Failure and that had no human attempt.
-2. **Where we are.** Lead with the bot completion rate, its numerator and denominator, and the percentage-point change from the prior comparable week. Put human fallback or ungraded coverage below it when relevant.
-3. **Why bots stopped.** Make this the main table. Show primary blocker, affected bot attempts out of reviewed incomplete attempts, distinct calls, and the evidence that supports attribution. Keep unresolved attempts visible. A terminal bot Failure can count toward the headline completion rate. A later human success can hide an earlier incomplete bot attempt.
-4. **What to change.** For each leading supported cause, show the proposed change and how success will be measured.
+## First screen, in order
 
-Use Helvetica or Arial on white, bold navy headings, white text on navy table headers, and alternating white and pale-gray rows. Highlight only the headline comparison cell. For weekly bot completion, use green when above both the prior week and the prior three-week average, red when below both, and amber for mixed movement. Use neutral styling for ties or missing baselines. Print the signed change and comparison period alongside any color.
+1. White page. Navy Helvetica or Arial title `Customer | Bot Failure Analysis M/D`. On one gray line show the UTC period, customer and script. Use the Monday following the reporting week for M/D unless a different reporting date is specified.
+2. Exactly six tabs. **Failure Sankey** opens first with the navy underline. Follow with **Script & transcript evidence**, **Failures**, **Script walkthrough**, **Input fields**, **Question schema**.
+3. **From call inputs to failure flags** followed by one sentence explaining the script’s first column and the band widths.
+4. Three selectors in a single desktop row. **Evidence coverage**, **Bot turn**, **Filter by recorded flag**. Show the current attempt and distinct-call counts underneath, then explain coverage against all failures. Keep summary cards on **Failures**.
+5. Wide, white, lightly bordered Sankey with four columns. Use the script’s input context, **Bot turn**, **Payer or phone system**, **Recorded failure flags**. Keep the 1,450-unit drawing width, separated bands, navy labels, per-node counts and final-column percentages. Color follows the payer reply. Width follows the number of distinct attempts. On narrow screens scroll the graph horizontally.
+
+## Interaction
+
+Open **Matched payer exchanges** when supported. Fall back to **All paired records**, **Reviewed conversations** or **All failed attempts** in that order. Preserve the evidence limit in the coverage note.
+
+A flag filter includes attempts with that flag even if the graph grouped them under **Multiple flags**. Recompute displayed totals and shares. Selecting a node or band must open exactly its underlying attempts. Show the input, applicable question, bot turn, reply, flags and the ordered speaker history when retained.
+
+Keep path selection, input and retry filters, detailed flag counts and downloads below the graph. Keep **Retries & activity** and **Changes to test** under **Failures**. Never add a standalone turn tab.

@@ -1,0 +1,73 @@
+{
+  "customer": "Example Clinic",
+  "reportDate": "2025-01-13",
+  "scriptName": "Synthetic example - Authorization status",
+  "scriptId": "demo-script",
+  "week": "January 6–12, 2025 UTC",
+  "coverage": "Synthetic example. Four of six bot attempts failed. Three retained both sides of an exchange.",
+  "counts": {
+    "total": 6, "passed": 2, "failed": 4, "ungraded": 0,
+    "firstFailed": 3, "retried": 2, "retryPassed": 1, "retryUngraded": 0, "noRetry": 1
+  },
+  "sankey": {
+    "inputLabel": "Procedure codes in Q0",
+    "inputDescription": "procedure codes in the opening question",
+    "pairedDescription": "an input record, Q0 and paired speech",
+    "matchedDescription": "a refusal or failed lookup",
+    "matchRule": "Use the earliest explicit refusal, then the earliest lookup rejection. Keep other replies in All paired records.",
+    "inputOrder": ["One procedure code", "Multiple procedure codes", "Inputs unavailable"],
+    "flagOrder": ["AI refusal", "Incorrect inputs", "Abrupt hang-up"],
+    "expected": {"failed": 4, "paired": 3, "matched": 2, "matchedCalls": 1, "failedRetries": 1}
+  },
+  "grades": {"refusal":"Refusal", "input":"Input issue", "unknown":"Unresolved", "disconnect":"Disconnected"},
+  "buckets": ["1–5","6+","Unknown"],
+  "reference": {
+    "scope": "Synthetic two-question script. Both branches are represented in the walkthrough.",
+    "fields": [{"name":"procedureCodes","aliases":["Procedure codes"]},{"name":"requestNumber","aliases":[]}],
+    "links": {"procedureCodes":["0"],"requestNumber":["0.1"]},
+    "questions": [
+      {"alias":"0","text":"Did you receive the authorization request for these procedure codes?","type":"boolean","parent":"","when":"","branch":"Opening","condition":"Always","required":true,"options":["Yes","No"]},
+      {"alias":"0.1","text":"What is the status of this request?","type":"text","parent":"0","when":"Yes","branch":"Received","condition":"Q0 = Yes","required":true,"options":[]}
+    ]
+  },
+  "fieldSets": {"both":{"label":"Delivered fields","filled":["procedureCodes","requestNumber"],"blank":[]}},
+  "cases": [
+    {
+      "call":"demo-a","att":1,"day":"2025-01-06","grade":"refusal","retry":false,"decisions":4,"bucket":"1–5",
+      "fieldSet":"both","flags":["AI refusal"],"comparable":true,"signals":["refusal"],
+      "exchange":{"paired":true,"matched":true,"path":["One procedure code","Discloses automation","Human caller requested","Refusal"],"inputs":"One code supplied.","schema":"One code in Q0. No answer.","bot":"Line 1 · Identifies as a virtual assistant.","response":"Line 2 · Requires a human caller."}
+    },
+    {
+      "call":"demo-a","att":2,"day":"2025-01-07","grade":"input","retry":true,"decisions":7,"bucket":"6+",
+      "fieldSet":"both","flags":["Incorrect inputs","Abrupt hang-up"],"comparable":true,"signals":["lookup"],
+      "exchange":{"paired":true,"matched":true,"path":["One procedure code","Reads request number","Lookup failed","Input issue"],"inputs":"Request number supplied.","schema":"One code in Q0. Status pending.","bot":"Line 6 · Reads the supplied request number.","response":"Line 7 · No matching request."},
+      "traces":[{"field":"requestNumber","bot":"Line 6 · Full value matched.","reply":"Line 7 · No match.","text":"A rejection alone cannot establish an upload error."}]
+    },
+    {
+      "call":"demo-b","att":1,"day":"2025-01-08","grade":"unknown","retry":false,"decisions":5,"bucket":"1–5",
+      "fieldSet":"both","flags":[],"comparable":true,"signals":[],
+      "exchange":{"paired":true,"matched":false,"path":["Multiple procedure codes","Asks about receipt","Other reply","Unresolved"],"inputs":"Two codes supplied.","schema":"Two codes in Q0.","bot":"Line 3 · Asks whether the request arrived.","response":"Line 4 · Asks for the provider name."}
+    },
+    {"call":"demo-c","att":1,"day":"2025-01-09","grade":"disconnect","retry":false,"decisions":null,"bucket":"Unknown"}
+  ],
+  "dialogues": [
+    {
+      "call":"demo-a","att":1,"day":"2025-01-06","title":"Human caller required",
+      "flow":["One procedure code","Discloses automation","Human caller requested","Refusal"],
+      "inputLabel":"One code","inputs":"One code and a request number were present.","schema":"Q0 received no answer.",
+      "question":"The conversation ended before the first question.","record":"AI refusal",
+      "finding":"The payer required a human after the introduction.","test":"Verify the accepted channel before retrying.",
+      "note":"Synthetic exchange.","pair":[0,1],
+      "turns":[{"speaker":"Bot","position":"Line 1","text":"I am a virtual assistant."},{"speaker":"Payer","position":"Line 2","text":"A person needs to call."}]
+    }
+  ],
+  "inputScope":"Three payloads were retained. The fourth is unknown.",
+  "schemaCounts":"Three retained opening questions. One unknown.",
+  "pairedScope":{"method":"Synthetic example with one selected bot and payer exchange per attempt."},
+  "traceNote":"One complete synthetic request-number match.",
+  "comparisons":[{"label":"Human caller requested","signal":"refusal","flag":"AI refusal","note":"Synthetic wording match for testing."}],
+  "relNote":"Three paired failures.",
+  "matchMethod":"Count each paired failure once. Compare the same wording with and without the refusal flag.",
+  "improvements":[{"problem":"Request lookup failed","action":"Confirm the payer and request number before entering it.","failed":1,"retry":1,"wins":1}],
+  "gainNote":"The example assumes recovery of one lookup failure."
+}
